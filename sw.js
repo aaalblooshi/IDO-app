@@ -1,6 +1,6 @@
 // IDO service worker v4 (r3 badge) — pages come from the network first (new versions show on the first open),
 // falling back to the saved copy when the network is slow or offline.
-var HC = 'ido-html-v4', AC = 'ido-asset-v4' /* r2 */, KEEP = [HC, AC];
+var HC = 'ido-html-v5', AC = 'ido-asset-v5' /* r2 */, KEEP = [HC, AC];
 var PRE = ['index.html', 'tasks.html', 'inbox.html', 'myprojects.html', 'chat.html', 'charter.html', 'plan.html', 'cr.html', 'closure.html', 'account.html'];
 var OFF = '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>غير متصل</title></head><body style="font-family:system-ui,sans-serif;background:#f5f3ee;color:#23272b;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;margin:0"><div style="padding:24px"><div style="font-size:48px">📡</div><h2>لا يوجد اتصال بالإنترنت</h2><p>تأكد من الاتصال ثم أعد المحاولة.</p><button onclick="location.reload()" style="background:#0a6b3d;color:#fff;border:0;border-radius:10px;padding:12px 24px;font-size:16px">إعادة المحاولة</button></div></body></html>';
 

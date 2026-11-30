@@ -5,7 +5,7 @@
 .ibt{display:flex;gap:8px;margin:0 0 8px;flex-wrap:wrap}.ibl{font-size:12px;font-weight:800;color:#6b7280;margin:6px 2px 4px}
 .tabs.ibh{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:3px;margin-bottom:4px}.tabs.ibh button{flex:none;white-space:nowrap}
 .ibg{border:1px solid var(--line,#e6e1d6);border-radius:14px;margin:0 0 8px;background:#fff;padding:0 10px}.ibg>summary{cursor:pointer;padding:10px 2px;list-style-position:inside}.ibg[open]>summary{border-bottom:1px solid var(--line,#eee)}.ibg .ibi{margin:6px 0}.ibs{max-height:72vh;overflow-y:auto;overscroll-behavior:contain;padding:2px}.ibd{font-weight:800;color:#5b6570;font-size:13px;margin:12px 2px 6px}
-.ibi{display:block;width:100%;text-align:start;font:inherit;color:inherit;cursor:pointer;border-inline-start:4px solid var(--pc)!important;background:#fff}.ibi.nw{background:#f3f9fd}.ibn{font-weight:800}.ibx{margin:2px 0;line-height:1.6}
+.ibi{display:block;width:100%;text-align:start;font:inherit;color:inherit;cursor:pointer;border-inline-start:4px solid var(--pc)!important;background:#fff}.ibi.nw{background:#e8f3fb;box-shadow:inset 0 0 0 1px #bfdcef}.ibi.nw .ibx{font-weight:700}.ibi{transition:background .25s,box-shadow .25s}.ibn{font-weight:800}.ibx{margin:2px 0;line-height:1.6}
 </style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -248,13 +248,13 @@ function ibList(L){const td=new Date().toLocaleDateString('en-CA',{timeZone:'Asi
  if(!GRP){const st={d:'',dlab};return tg+`<div class="ibs">`+L.map((e,i)=>{const h=ibItem(e,i,true,st);st.d=new Date(e.at).toLocaleDateString('en-CA',{timeZone:'Asia/Dubai'});return h}).join('')+`</div>`}
  const G=new Map();L.forEach((e,i)=>{const k=e.nm||e.code||(ar?'عام':'General');if(!G.has(k))G.set(k,[]);G.get(k).push([e,i])});
  return tg+`<div class="ibs">`+[...G.entries()].map(([k,arr])=>{const nn=arr.filter(([e])=>isNewE(e)).length,op=!!GOPEN[k];
-  return `<details class="ibg" ${op?'open':''} ontoggle="GOPEN[this.dataset.k]=this.open" data-k="${esc(k)}"><summary><b>📁 ${esc(k)}</b> <span class="mut">— ${ar?(arr.length==1?'تنبيه واحد':arr.length==2?'تنبيهان':arr.length+' '+(arr.length%100>=3&&arr.length%100<=10?'تنبيهات':'تنبيهًا')):arr.length+' items'}</span>${nn?` <b style="color:#3D96C7">· ${nn} ${ar?'جديد':'new'}</b>`:''} <span class="mut" style="font-size:12px">· ${dlab(new Date(arr[0][0].at).toLocaleDateString('en-CA',{timeZone:'Asia/Dubai'}))}</span></summary>${arr.map(([e,i])=>ibItem(e,i,false,{d:'x',dlab})).join('')}</details>`}).join('')+`</div>`}
+  return `<details class="ibg" ${op?'open':''} ontoggle="GOPEN[this.dataset.k]=this.open" data-k="${esc(k)}"><summary><b>📁 ${esc(k)}</b> <span class="mut">— ${ar?(arr.length==1?'تنبيه واحد':arr.length==2?'تنبيهان':arr.length+' '+(arr.length%100>=3&&arr.length%100<=10?'تنبيهات':'تنبيهًا')):arr.length+' items'}</span>${nn?` <b class="ibgn" style="color:#3D96C7">· ${nn} ${ar?'جديد':'new'}</b>`:''} <span class="mut" style="font-size:12px">· ${dlab(new Date(arr[0][0].at).toLocaleDateString('en-CA',{timeZone:'Asia/Dubai'}))}</span></summary>${arr.map(([e,i])=>ibItem(e,i,false,{d:'x',dlab})).join('')}</details>`}).join('')+`</div>`}
 
 function isNewE(e){return new Date(e.at).getTime()>SEEN&&!(e.k&&RD.has(e.k))}
 /* فتح تنبيه = قراءته فورًا (في الشاشة وفي العدّاد) */
 function ibRead(e,el){if(!e||!e.k||!isNewE(e))return;RD.add(e.k);
  /* تحديث فوري في مكانه دون إعادة رسم الصفحة: يختفي «غير مقروء» وينقص العدّاد في الحال */
- try{if(el){el.classList.remove('nw');const u=el.querySelector('.ibun');if(u){const pv=u.previousSibling;if(pv&&pv.nodeType==3)pv.textContent=pv.textContent.replace(/ · $/,'');u.remove()}}const c=document.getElementById('ibnn');if(c)c.textContent=EV.filter(isNewE).length;if(ONLY||!el)draw()}catch(_){}
+ try{if(el){el.classList.remove('nw');const u=el.querySelector('.ibun');if(u){const pv=u.previousSibling;if(pv&&pv.nodeType==3)pv.textContent=pv.textContent.replace(/ · $/,'');u.remove()}}const g=el&&el.closest('details.ibg');if(g){const m=g.querySelectorAll('.ibi.nw').length,b=g.querySelector('.ibgn');if(b){if(m)b.textContent='· '+m+' '+(lang=='ar'?'جديد':'new');else b.remove()}}const c=document.getElementById('ibnn');if(c)c.textContent=EV.filter(isNewE).length;if(ONLY||!el)draw()}catch(_){}
  try{window.ubDec&&ubDec(1)}catch(_){}
  try{sb.rpc('inbox_read',{p_k:e.k,p_at:new Date(e.at).toISOString()}).then(()=>{try{window.ubLoad&&ubLoad()}catch(_){}},()=>{})}catch(_){}}
 function ibOpen(i,el){const e=IBL[i];if(!e)return;ibRead(e,el);if(!window.IDOACT)return;const ar=lang=='ar',at=new Date(e.at),when=at.toLocaleDateString('en-GB',{timeZone:'Asia/Dubai'})+' '+at.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Dubai'});
