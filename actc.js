@@ -400,7 +400,7 @@ async function bulkDap(){var ks=Object.keys(S.sel).filter(function(k){return /^d
 async function nudge(uid,nm){var m=prompt(T('رسالة تذكير إلى ','Reminder to ')+(nm||'')+':',T('تذكير ودّي: لديك بنود متأخرة في مركز الإجراءات، أرجو متابعتها.','Friendly reminder: you have overdue items in the Action centre.'));if(!m||!m.trim())return;
  var r=await db().rpc('perf_nudge',{p_user:uid,p_msg:m.trim()});if(r.error)alert(r.error.message);else alert(T('أُرسل التذكير.','Reminder sent.'))}
 
-window.AXC={mount:mount,load:load,items:function(){return S.L},tab:function(t){S.tab=t;paint();if(t=='unit'&&!S.team)loadTeam()}};
+window.AXC={sum:function(){if(!S.d)return null;var td=today(),L=(S.L||[]).filter(function(i){return i.st!='snz'});return {n:L.length,late:L.filter(function(i){return i.dd!=null&&i.dd<td}).length,today:L.filter(function(i){return i.dd==td}).length}},mount:mount,load:load,items:function(){return S.L},tab:function(t){S.tab=t;paint();if(t=='unit'&&!S.team)loadTeam()}};
 (function(){var w=document.getElementById('axw');if(w&&!w.__axc)mount(w,window.__axcO||{})})();
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&HOST&&HOST.isConnected&&Date.now()-S.at>120000)load()});
 })();

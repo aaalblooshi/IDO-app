@@ -106,6 +106,6 @@ function bulletin(){var d=S.d;if(!d)return;var R=range(),c=d.count||{},H=d.hl||[
   '<p class="m" style="margin-top:24px">'+T('أُعدّت تلقائيًا من منصة مكتب التطوير المؤسسي. تصل نسخة منها بالبريد كل خميس لمدير النظام والمكتب ومدراء الوحدات.','Generated automatically.')+'</p><script>setTimeout(function(){print()},400)<\/script></body></html>';
  var w=window.open('','_blank');if(!w){alert(T('اسمح بالنوافذ المنبثقة لعرض النشرة','Allow pop-ups to view the bulletin'));return}w.document.open();w.document.write(html);w.document.close()}
 function mount(el,o){css();if(!el)return;HOST=el;el.classList.add('nwx');if(o&&o.seen&&!S.seen)S.seen=+o.seen()||0;if(!el.__nwx){el.__nwx=1;el.addEventListener('click',onClick);el.addEventListener('change',onChange)}el.__h=null;paint();if(!S.d&&!S.busy)load()}
-window.NWX={mount:mount,load:load};
+window.NWX={mount:mount,load:load,sum:function(){if(!S.d)return S.err?'':null;try{var x=document.createElement('div');x.innerHTML=story();var p=x.querySelectorAll('p');return {lab:p[0]?p[0].textContent.replace(/^📰\s*/,''):'',tx:p[1]?p[1].textContent:''}}catch(_){return null}}};
 (function(){var w=document.getElementById('nwxw');if(w&&!w.__nwx)mount(w,window.__nwxO||{})})();
 })();
