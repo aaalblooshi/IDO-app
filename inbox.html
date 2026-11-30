@@ -223,13 +223,13 @@ function draw(){
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));document.title=t('title');
  if(!ME)return;
  const ar0=lang=='ar',ap=$('app');
- if(!$('sec_nt')||ap.dataset.lang!=lang){const op={};['ac','pa','nt'].forEach(k=>{const d=$('sec_'+k);op[k]=d?d.open:(k=='pa'&&IBM=='act')});ap.dataset.lang=lang;
+ if(!$('sec_nt')||ap.dataset.lang!=lang){const op={};['ac','pa','nt'].forEach(k=>{const d=$('sec_'+k);op[k]=d?d.open:false});ap.dataset.lang=lang;
   const sec=(k,ic,ti,body)=>`<details class="ibsec" id="sec_${k}" ${op[k]?'open':''}><summary><span class="ibst">${ic} ${ti}</span><span class="ibsm" id="sm_${k}">${ar0?'جارٍ التحميل…':'Loading…'}</span></summary><div class="ibsb">${body}</div></details>`;
   ap.innerHTML=sec('ac','⚡',ar0?'مركز الإجراءات':'Action centre','<section id="axw"></section>')+
    sec('pa','📋',ar0?'نشاط المشاريع':'Project activity',`<section id="nwxw"></section><div class="mut" style="margin:0 0 8px;font-size:13px">${ar0?'كل تحديث في المشاريع التي أنت مسؤول عنها أو مكلّف فيها: المهام، المؤشرات، المخاطر، الموازنة، المرفقات، التعليقات والوثائق. التنبيهات تُجمع لكل مشروع وشخص حتى لا تتكرر.':'Every update in projects you are responsible for or assigned in. Alerts are grouped per project and person.'}</div><div id="actw"></div>`)+
    sec('nt','🔔',ar0?'التنبيهات':'Notifications','<div id="ntw"></div>');
   ['ac','pa','nt'].forEach(k=>$('sec_'+k).addEventListener('toggle',ev=>{const d=ev.target;if(!d.open)return;if(k=='pa')actMount();if(k=='ac'){const w=$('axw');if(w&&window.AXC)AXC.mount(w,window.__axcO)}if(k=='pa'){const w=$('nwxw');if(w&&window.NWX)NWX.mount(w,window.__nwxO)}}));
-  if(op.pa)setTimeout(actMount,0)}
+  }
  const dlH='';
  const isNew=e=>isNewE(e),L=EV.filter(e=>(!ONLY||isNew(e))&&(!FK||KIND(e.act)==FK)&&(!FSV||(FSV=='task'?e.tk:e.sv==FSV))),nn=EV.filter(isNew).length;
  const offH=NTOFF?`<div class="card" style="border:1px solid #f0d48a;background:#fff8e6">🔕 ${lang=='ar'?'التنبيهات متوقفة حاليًا من مكتب التطوير المؤسسي.':'Notifications are currently turned off by the office.'}</div>`:'';
@@ -272,9 +272,9 @@ function ibOpen(i,el){const e=IBL[i];if(!e)return;ibRead(e,el);if(!window.IDOACT
    onProject:isA&&m.pc?`IDOACT.close();window.ACTFP='${String(m.pc).replace(/'/g,'')}';ibMode('act')`:''})}
  IDOACT.sheet({title:txt(e.act),pname:e.nm||'',pcode:e.code||e.nm,icon:e.tk?'✅':'📄',kv:[[ar?'المشروع':'Project',e.nm||''],[ar?'الخدمة':'Service',t(e.tk?'sv_task':'sv_'+e.sv)],[ar?'الرقم':'Code',e.code||''],[ar?'نوع الإشعار':'Kind',(KIND(e.act)?t('k_'+KIND(e.act)):'')],[ar?'بواسطة':'By',e.who||''],[ar?'التاريخ والوقت':'Date & time',when]],
   link:link,linkLabel:ar?'فتح الطلب':'Open the request'})}
-let IBM=location.hash=='#act'?'act':'n',ACTM=0;
+let IBM='n',ACTM=0;try{if(location.hash=='#act')history.replaceState(null,'',location.pathname+location.search)}catch(_){}
 function actMount(){const el=$('actw');if(!el)return;if(!window.IDOACT)return setTimeout(actMount,200);const fp=window.ACTFP||'';if(ACTM&&!fp&&el.childElementCount)return;ACTM=1;IDOACT.mount(el,{days:7,fp});window.ACTFP=''}
-function ibMode(m){IBM=m;try{history.replaceState(null,'',location.pathname+location.search+(m=='act'?'#act':''))}catch(_){}const d=$(m=='act'?'sec_pa':'sec_nt');if(!d)return draw();if(m=='act'){if(d.open)actMount();else d.open=true}else d.open=true;try{d.scrollIntoView({block:'start',behavior:'smooth'})}catch(_){}}
+function ibMode(m){IBM=m;const d=$(m=='act'?'sec_pa':'sec_nt');if(!d)return draw();if(m=='act'){if(d.open)actMount();else d.open=true}else d.open=true;try{d.scrollIntoView({block:'start',behavior:'smooth'})}catch(_){}}
 window.addEventListener('hashchange',()=>{if(location.hash=='#act')ibMode('act')});
 function ibN(n,one,two,pl,acc){return n==1?one:n==2?two:n+' '+((n%100>=3&&n%100<=10)?pl:acc)}
 function ibSums(){const ar=lang=='ar',set=(k,h)=>{const x=$('sm_'+k);if(x&&x.innerHTML!==h)x.innerHTML=h};
