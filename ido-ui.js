@@ -651,7 +651,7 @@ window.IDOASK=function(msg,o){o=o||{};return new Promise(function(res){
   var rc=R[5];if(rc&&!rc.error)n=Math.max(0,n-(+rc.data||0));
   N=Math.min(n,120);paint()}catch(_){}busy=0}
  document.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('#hm_m'))setTimeout(paint,30)},true);
- window.ubRefresh=function(){N=0;paint();setTimeout(load,300)};setTimeout(load,1200);setTimeout(function(){if(N!=null)paint()},3500);setInterval(load,60000);addEventListener('focus',load);document.addEventListener('visibilitychange',function(){if(!document.hidden)load()});
+ window.ubRefresh=function(){N=0;paint();setTimeout(load,300)};window.ubDec=function(k){if(N==null)return;N=Math.max(0,N-(k||1));paint()};window.ubLoad=function(){setTimeout(load,800)};setTimeout(load,1200);setTimeout(function(){if(N!=null)paint()},3500);setInterval(load,60000);addEventListener('focus',load);document.addEventListener('visibilitychange',function(){if(!document.hidden)load()});
 }catch(_){}})();
 
 /* ===== فتح صفحات البوابة كتبويب داخل الصفحة بدل مغادرتها ===== */
