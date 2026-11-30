@@ -49,9 +49,9 @@ function story(){var d=S.d,c=d.count||{},h=d.health||{},R=range(),P=[];
  var hi=(d.hl||[]).filter(function(x){return /^خطر مرتفع جديد/.test(x.tx)}).length;if(hi)P.push(T(hi==1?'ظهر خطر مرتفع جديد':hi==2?'ظهر خطران مرتفعان جديدان':'ظهرت '+N(hi,'','','مخاطر مرتفعة جديدة','خطرًا مرتفعًا جديدًا'),hi+' new high risks'));
  var s='<div class="nwx-st"><p class="g">📰 '+e(lab)+'</p>';
  if(!P.length&&!(+c.r))s+='<p>'+T('لم تُسجَّل تحديثات في هذه الفترة.','No updates in this period.')+'</p>';
- else s+='<p>'+(P.length?e(P.join(T('، و',', '))):T('تحديثات روتينية فقط','Routine updates only'))+(+c.projects?T(' — شمل النشاط ',' — across ')+'<b>'+e(N(+c.projects,'مشروعًا واحدًا','مشروعين','مشاريع','مشروعًا'))+'</b>':'')+'.</p>';
+ else s+='<p>'+(P.length?e(P.join(T('، و',', '))):T('تحديثات روتينية فقط','Routine updates only'))+(+c.projects?T(' — شمل النشاط ',' — across ')+'<b>'+e(N(+c.projects,'مشروعًا واحدًا','مشروعين','مشاريع','مشروعًا'))+'</b>'+(+c.total>+c.projects?T(' من أصل ',' of ')+'<b>'+c.total+'</b>':''):'')+'.</p>';
  if(h.avg0!=null&&h.avg1!=null){var dl=(+h.avg1-(+h.avg0));s+='<p>'+T('متوسط الإنجاز: ','Average progress: ')+'<b>'+h.avg0+'%</b> ← <b>'+h.avg1+'%</b> '+(Math.abs(dl)>=0.1?(dl>0?'▲ ':'▼ ')+Math.abs(dl).toFixed(1)+T(' نقطة',' pts'):'')+'</p>'}
- if((d.silent||[]).length)s+='<p>🔇 '+T(N(d.silent.length,'مشروع واحد بلا أي تحديث منذ أسبوعين أو أكثر','مشروعان بلا أي تحديث منذ أسبوعين أو أكثر','مشاريع بلا أي تحديث منذ أسبوعين أو أكثر','مشروعًا بلا أي تحديث منذ أسبوعين أو أكثر'),d.silent.length+' silent projects')+'.</p>';
+ if((d.silent||[]).length)s+='<p>🔇 '+T('لم يُسجَّل أي تحديث منذ أسبوعين أو أكثر في '+N(d.silent.length,'مشروع واحد','مشروعين','مشاريع','مشروعًا')+(+c.total?' من أصل '+c.total:''),d.silent.length+(+c.total?' of '+c.total:'')+' projects have had no update for two weeks or more')+'.</p>';
  return s+'</div>'}
 function hbar(o){var t=(+o.ok||0)+(+o.wa||0)+(+o.bad||0)||1;return '<div class="nwx-hb">'+['ok','wa','bad'].map(function(k){return '<i style="width:'+(100*(+o[k]||0)/t)+'%;background:'+HC[k][0]+'" title="'+e(T(HC[k][1],HC[k][2])+': '+(o[k]||0))+'"></i>'}).join('')+'</div>'}
 function beforeAfter(){var h=(S.d||{}).health||{};if(!h.h0||!h.h1)return '';var rk={ok:0,wa:1,bad:2},R=range();
