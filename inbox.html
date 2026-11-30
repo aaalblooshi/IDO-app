@@ -264,7 +264,7 @@ function ibOpen(i,el){const e=IBL[i];if(!e)return;ibRead(e,el);if(!window.IDOACT
    kv:[[ar?'المشروع':'Project',m.p||''],[ar?'من':'From',e.who||(ar?'النظام':'System')],[ar?'التاريخ والوقت':'Date & time',when],[ar?'عدد التحديثات':'Updates',m.n?String(m.n):'']],
    text:isA?'':msg,lines:isA?(m.l||[msg]).slice().reverse():null,link:link,linkLabel:ar?'فتح':'Open',
    onProject:isA&&m.pc?`IDOACT.close();window.ACTFP='${String(m.pc).replace(/'/g,'')}';ibMode('act')`:''})}
- IDOACT.sheet({title:txt(e.act),pname:e.nm||'',pcode:e.code||e.nm,icon:e.tk?'✅':'📄',kv:[[ar?'المشروع':'Project',e.nm||''],[ar?'الخدمة':'Service',t(e.tk?'sv_task':'sv_'+e.sv)],[ar?'الرقم':'Code',e.code||''],[ar?'نوع الإشعار':'Kind',(KIND(e.act)?t('k_'+KIND(e.act)):'')],[ar?'بواسطة':'By',e.who||''],[ar?'التاريخ والوقت':'Date & time',when],[ar?'الحالة':'State',isNewE(e)?(ar?'غير مقروء':'Unread'):(ar?'مقروء':'Read')]],
+ IDOACT.sheet({title:txt(e.act),pname:e.nm||'',pcode:e.code||e.nm,icon:e.tk?'✅':'📄',kv:[[ar?'المشروع':'Project',e.nm||''],[ar?'الخدمة':'Service',t(e.tk?'sv_task':'sv_'+e.sv)],[ar?'الرقم':'Code',e.code||''],[ar?'نوع الإشعار':'Kind',(KIND(e.act)?t('k_'+KIND(e.act)):'')],[ar?'بواسطة':'By',e.who||''],[ar?'التاريخ والوقت':'Date & time',when]],
   link:link,linkLabel:ar?'فتح الطلب':'Open the request'})}
 let IBM=location.hash=='#act'?'act':'n';function ibMode(m){IBM=m;try{history.replaceState(null,'',location.pathname+location.search+(m=='act'?'#act':''))}catch(_){}draw()}
 window.addEventListener('hashchange',()=>{const m=location.hash=='#act'?'act':'n';if(m!=IBM){IBM=m;draw()}});
