@@ -96,14 +96,14 @@ function build(){var td=today(),d=S.d||{},snz=d.snz||{},cfg=d.cfg||{},pd=+cfg.pu
  L.forEach(function(it){var n=S.need[it.k];if(n)it.run=function(){n.run(n)}});
  var rk={late:0,now:1,week:2,later:3,snz:4};L.sort(function(a,b){return rk[a.st]-rk[b.st]||b.w-a.w||((a.dd==null?9e9:a.dd)-(b.dd==null?9e9:b.dd))});S.L=L;
  Object.keys(S.sel).forEach(function(k){if(!seen[k])delete S.sel[k]})}
-function norm(i,td,snz,pd){var dd=dn(i.due),sc=dn(i.since)||dn(i.first_at),w,st,z=snz[i.k]||i.snooze;
+function norm(i,td,snz,pd){var dd=dn(i.due),sc=dn(i.first_at)||dn(i.since),w,st,z=snz[i.k]||i.snooze;
  if(dd!=null){w=td-dd;st=w>0?'late':w==0?'now':-w<=7?'week':'later'}else{w=sc!=null?td-sc:0;st=w>=pd?'late':'now'}
  if(z&&dn(z)>td)st='snz';var t=ty(i.t);
  return {k:i.k,t:i.t,ic:t[0],kl:T(t[1],t[2]),kc:t[3],ti:i.ti||'—',sub:i.sub||'',pc:i.pc||'',pn:i.pn||i.pc||'',dd:dd,sc:sc,w:w,st:st,snz:z&&dn(z)>td?z:null,url:i.url||'',raw:i,go:GO[i.t]?T(GO[i.t][0],GO[i.t][1]):T('فتح','Open')}}
 function when(it){var td=today();if(it.st=='snz')return T('مؤجل إلى ','Snoozed to ')+fd(it.snz);
  if(it.dd!=null){var n=it.dd-td;return n<0?T('متأخر ','Late ')+DY(-n):n==0?T('مستحق اليوم','Due today'):T('خلال ','In ')+DY(n)+' · '+fd(it.dd)}
  return it.w>0?T('ينتظر منذ ','Waiting ')+DY(it.w):T('وصل اليوم','Arrived today')}
-function badge(){try{var td0=today(),n=S.L.filter(function(i){return i.st!='snz'&&(i.dd==null||i.dd<=td0)}).length;if('setAppBadge' in navigator){n?navigator.setAppBadge(n):navigator.clearAppBadge()}try{sessionStorage.setItem('ido_bdg',String(Date.now()))}catch(_){}}catch(_){}}
+function badge(){try{var td0=today(),n=S.L.filter(function(i){return i.st!='snz'&&(i.dd==null||i.dd<=td0)}).length;try{sessionStorage.setItem('ido_bdg',String(Date.now()))}catch(_){}}catch(_){}}
 
 /* ---------- التصفية ---------- */
 function ageB(it){return it.w>=7?'a3':it.w>=3?'a2':'a1'}
@@ -116,8 +116,10 @@ function brief(){var d=S.d||{},L=S.L.filter(function(i){return i.st!='snz'}),lat
  var nm='';try{nm=(typeof ME!='undefined'&&ME&&ME.full_name)?String(ME.full_name).split(/\s+/)[0]:''}catch(_){}
  var g=(hr<12?T('صباح الخير','Good morning'):T('مساء الخير','Good evening'))+(nm?T('، ',', ')+e(nm):'');if(!own())g=T('لوحة ','Board of ')+e(d.name||'');
  var lines=[];
- if(!L.length)lines.push(T('لا يوجد ما ينتظر إجراءك الآن. 👏','Nothing is waiting for you right now. 👏'));
- else lines.push((own()?T('مطلوب منك ','You have '):T('المطلوب: ','Open: '))+'<b>'+T(N(L.length,'إجراء واحد','إجراءان','إجراءات','إجراءً'),L.length+' actions')+'</b>'+(late.length?T('، منها ',', ')+'<b>'+T(N(late.length,'إجراء متأخر','إجراءان متأخران','إجراءات متأخرة','إجراءً متأخرًا'),late.length+' late')+'</b>':'')+(now.length?T(' و',' and ')+T(N(now.length,'إجراء لليوم','إجراءان لليوم','إجراءات لليوم','إجراءً لليوم'),now.length+' for today'):'')+'.');
+ var NN=late.length+now.length,FU=L.length-NN;
+ if(!NN)lines.push(T('لا يوجد ما ينتظر إجراءك الآن. 👏','Nothing is waiting for you right now. 👏'));
+ else lines.push((own()?T('مطلوب منك الآن ','Needed from you now: '):T('المطلوب الآن: ','Needed now: '))+'<b>'+T(N(NN,'إجراء واحد','إجراءان','إجراءات','إجراءً'),NN+' actions')+'</b>'+(late.length?(late.length==NN?T(' (كلها متأخرة)',' (all late)'):T('، منها ',', ')+'<b>'+T(N(late.length,'إجراء متأخر','إجراءان متأخران','إجراءات متأخرة','إجراءً متأخرًا'),late.length+' late')+'</b>'):'')+'.');
+ if(FU>0)lines.push(T('قادم لاحقًا: ','Coming up later: ')+T(N(FU,'إجراء واحد','إجراءان','إجراءات','إجراءً'),FU+' actions')+'.');
  var old=late.slice().sort(function(a,b){return b.w-a.w})[0],near=L.filter(function(i){return i.dd!=null&&i.dd>=today()}).sort(function(a,b){return a.dd-b.dd})[0];
  if(old)lines.push(T('أقدم المتأخر: ','Oldest late item: ')+'<b>'+e(old.ti)+'</b>'+(old.pn?' — '+e(old.pn):'')+' ('+e(when(old))+').');
  else if(near)lines.push(T('أقرب موعد: ','Next due: ')+'<b>'+e(near.ti)+'</b>'+(near.pn?' — '+e(near.pn):'')+' ('+e(when(near))+').');
@@ -299,7 +301,7 @@ function teamH(){var D=S.team;if(!D)return S.terr?'<div class="axc-er">'+e(T('ت
  h+='<div class="axc-us">'+(U.length>1?'<select data-unit aria-label="'+T('الوحدة','Unit')+'">'+U.map(function(k){return '<option value="'+e(k)+'"'+(k==D.unit?' selected':'')+'>'+e(unitLab(k))+'</option>'}).join('')+'</select>':'<b style="color:#14324a">'+e(unitLab(D.unit))+'</b>')+(dw!=4&&!S.show.uwk?'<button type="button" class="axc-rf" data-more="uwk">🗓️ '+T('ملخص الأسبوع','Week summary')+'</button>':'')+'</div>';
  if(D.esc_mgr===false)h+='<div class="axc-nt">'+T('ظهور البنود المتأخرة للمدير متوقف من الإعدادات؛ اللوحة هنا للاطلاع فقط.','Escalation to managers is off; this board is for reference.')+'</div>';
  var ed=+D.esc_days||7;h+=uweekly(D);
- h+='<div class="axc-ti" style="grid-template-columns:repeat(4,minmax(0,1fr))">'+[[D.total,T('بنود مفتوحة','Open items'),'#14324a'],[D.late,T('متأخرة','Late'),'#c0161f'],[D.esc,T('متأخرة ','Late ')+DY(ed)+T(' فأكثر','+'),'#8a1019'],[(D.people||[]).length,T('أشخاص لديهم بنود','People with items'),'#1d5f8a']].map(function(x){return '<div class="axc-t" style="--c:'+x[2]+'"><b>'+(+x[0]||0)+'</b><span>'+e(x[1])+'</span></div>'}).join('')+'</div>';
+ var SM=D.sum||{};h+='<div class="axc-ti" style="grid-template-columns:repeat(4,minmax(0,1fr))">'+[[SM.now!=null?SM.now:D.total,T('مطلوب الآن (أنت والوحدة)','Needed now (you + unit)'),'#14324a'],[SM.late!=null?SM.late:D.late,T('متأخرة','Late'),'#c0161f'],[D.esc,T('متأخرة ','Late ')+DY(ed)+T(' فأكثر','+'),'#8a1019'],[SM.soon,T('قادمة خلال 14 يومًا','Due in 14 days'),'#1d5f8a']].map(function(x){return '<div class="axc-t" style="--c:'+x[2]+'"><b>'+(+x[0]||0)+'</b><span>'+e(x[1])+'</span></div>'}).join('')+'</div>';
  h+=heatH(D)+'<div class="axc-g2">'+bottleH(D)+slipH(D)+'</div>'+utrendH(D)+cmpH(D);
  var P=D.people||[];
  h+='<div class="axc-p" style="margin-bottom:10px"><h4>👥 '+T('الفريق والتدخّل','Team & interventions')+'</h4>'+(P.length?'<div style="overflow:auto"><table class="axc-tbl"><tr><th>'+T('الشخص','Person')+'</th><th>'+T('مفتوحة','Open')+'</th><th>'+T('متأخرة','Late')+'</th><th>'+T('تجاوزت ','Over ')+DY(ed)+'</th><th>'+T('الأقدم','Oldest')+'</th><th></th></tr>'+
@@ -400,7 +402,7 @@ async function bulkDap(){var ks=Object.keys(S.sel).filter(function(k){return /^d
 async function nudge(uid,nm){var m=prompt(T('رسالة تذكير إلى ','Reminder to ')+(nm||'')+':',T('تذكير ودّي: لديك بنود متأخرة في مركز الإجراءات، أرجو متابعتها.','Friendly reminder: you have overdue items in the Action centre.'));if(!m||!m.trim())return;
  var r=await db().rpc('perf_nudge',{p_user:uid,p_msg:m.trim()});if(r.error)alert(r.error.message);else alert(T('أُرسل التذكير.','Reminder sent.'))}
 
-window.AXC={sum:function(){if(!S.d)return null;var td=today(),L=(S.L||[]).filter(function(i){return i.st!='snz'});return {n:L.length,late:L.filter(function(i){return i.dd!=null&&i.dd<td}).length,today:L.filter(function(i){return i.dd==td}).length}},mount:mount,load:load,items:function(){return S.L},tab:function(t){S.tab=t;paint();if(t=='unit'&&!S.team)loadTeam()}};
+window.AXC={sum:function(){if(S.tab=='unit'&&S.team&&S.team.sum){var u=S.team.sum;return {n:+u.now||0,late:+u.late||0,today:+u.today||0,soon:+u.soon||0,unit:unitLab(S.team.unit)}}if(!S.d||S.view)return null;var td=today(),L=(S.L||[]).filter(function(i){return i.st!='snz'}),N0=L.filter(function(i){return i.st=='late'||i.st=='now'});return {n:N0.length,late:L.filter(function(i){return i.st=='late'}).length,today:L.filter(function(i){return i.dd==td}).length,soon:L.filter(function(i){return i.dd!=null&&i.dd>td&&i.dd<=td+14}).length}},mount:mount,load:load,items:function(){return S.L},tab:function(t){S.tab=t;paint();if(t=='unit'&&!S.team)loadTeam()}};
 (function(){var w=document.getElementById('axw');if(w&&!w.__axc)mount(w,window.__axcO||{})})();
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&HOST&&HOST.isConnected&&Date.now()-S.at>120000)load()});
 })();

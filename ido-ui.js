@@ -693,16 +693,15 @@ window.IDOASK=function(msg,o){o=o||{};return new Promise(function(res){
  window.IDOPANEL={open:open,close:close};
 }catch(_){}})();
 
-/* ===== «مطلوب منك»: الرقم نفسه في كل مكان (يحسبه رحلتي في الرئيسية) ===== */
-(function(){try{var pg=(location.pathname.split('/').pop()||'').replace('.html','');if(['inbox','control','room'].indexOf(pg)<0||window.top!==window&&pg!='inbox')return;
- function put(){var v=null;try{v=JSON.parse(localStorage.getItem('ido_needN')||'null')}catch(_){}var el=document.getElementById('ido-needn');
-  if(!v||!v.n||Date.now()-v.at>6*3600e3){if(el)el.remove();return}
-  var main=document.querySelector('main')||document.body;if(!el){el=document.createElement('a');el.id='ido-needn';el.href='index.html#need';
+/* ===== «مطلوب منك»: رقم واحد من الخادم (need_summary) في كل مكان ===== */
+(function(){try{var pg=(location.pathname.split('/').pop()||'').replace('.html','');if(['control','room'].indexOf(pg)<0||window.top!==window)return;
+ function draw(v){var el=document.getElementById('ido-needn');if(!v||!v.n){if(el)el.remove();return}
+  var main=document.querySelector('main')||document.body;if(!el){el=document.createElement('a');el.id='ido-needn';el.href='inbox.html';
    el.style.cssText='display:flex;gap:8px;align-items:center;justify-content:space-between;max-width:1100px;margin:10px auto;padding:9px 14px;border-radius:12px;background:#fff4f4;border:1px solid #f1c4c7;color:#8a1018;text-decoration:none;font-weight:600;font-size:14px';main.insertBefore(el,main.firstChild)}
-  var ar=(document.documentElement.lang||'ar')!='en',n=v.n,w=ar?(n==1?'إجراء واحد':n==2?'إجراءان':n<=10?n+' إجراءات':n+' إجراءً'):n+' actions';
-  var mins=Math.round((Date.now()-v.at)/60000),ago=ar?(mins<1?'الآن':'قبل '+(mins<60?mins+' د':Math.round(mins/60)+' س')):(mins<1?'now':mins+' min ago');
-  el.innerHTML='<span>📌 '+(ar?'مطلوب منك: ':'Awaiting you: ')+w+(v.l?(ar?' (متأخر منها '+v.l+')':' ('+v.l+' late)'):'')+'</span><span style="font-weight:400;font-size:12px;color:#6b6f76">'+ago+(ar?' · افتح رحلتي ←':' · open my journey →')+'</span>'}
- if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(put,400)});else setTimeout(put,400);addEventListener('storage',function(e){if(e.key=='ido_needN')put()})}catch(_){}})();
+  var ar=(document.documentElement.lang||'ar')!='en',n=v.n,w=ar?(n==1?'إجراء واحد':n==2?'إجراءان':(n%100>=3&&n%100<=10)?n+' إجراءات':n+' إجراءً'):n+' actions';
+  el.innerHTML='<span>📌 '+(ar?'مطلوب منك الآن: ':'Needed from you now: ')+w+(v.l?(v.l==n?(ar?' (كلها متأخرة)':' (all late)'):(ar?' (متأخر منها '+v.l+')':' ('+v.l+' late)')):'')+'</span><span style="font-weight:400;font-size:12px;color:#6b6f76">'+(v.s?(ar?'قادم خلال 14 يومًا: '+v.s+' · ':v.s+' in next 14 days · '):'')+(ar?'افتح الإشعارات ←':'open notifications →')+'</span>'}
+ async function load(){try{if(typeof sb=='undefined'||!sb||!sb.rpc)return setTimeout(load,800);var r=await sb.rpc('need_summary',{p_scope:'me'});if(r&&!r.error&&r.data){var v={n:+r.data.now||0,l:+r.data.late||0,s:+r.data.soon||0,at:Date.now()};try{localStorage.setItem('ido_needN',JSON.stringify(v))}catch(_){}draw(v)}}catch(_){}}
+ if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(load,500)});else setTimeout(load,500)}catch(_){}})();
 
 /* ===== عتبات حالة المشروع والمؤشرات (موحدة، من الإعدادات) ===== */
 (function(){window.IDOBANDS=function(){var d={g:90,a:75};try{var b=JSON.parse(localStorage.getItem('ido_bands')||'null');if(b&&+b.g>0&&+b.a>0&&+b.a<+b.g)return {g:+b.g,a:+b.a}}catch(_){}return d};
@@ -730,7 +729,7 @@ window.IDOASK=function(msg,o){o=o||{};return new Promise(function(res){
  setTimeout(ld,1500)})();
 
 /* ===== رقم أيقونة التطبيق = «بانتظار إجرائك» نفسه في الرئيسية ===== */
-(function(){try{if(window.top!==window||!navigator.setAppBadge)return;var v=JSON.parse(localStorage.getItem('ido_needN')||'null');if(v&&Date.now()-v.at<12*3600e3){v.n?navigator.setAppBadge(v.n):navigator.clearAppBadge()}}catch(_){}})();
+
 /* رقم أيقونة التطبيق = عدد الإجراءات المطلوبة (يُحدَّث كل 5 دقائق على الأكثر) */
 (function(){if(window.top!==window.self||!('setAppBadge' in navigator))return;var tries=0;
  function go(){try{if(typeof sb=='undefined'||!sb||!sb.rpc){if(++tries<8)setTimeout(go,1500);return}var l=0;try{l=+sessionStorage.getItem('ido_bdg')||0}catch(_){}if(Date.now()-l<300000)return;try{sessionStorage.setItem('ido_bdg',String(Date.now()))}catch(_){}
