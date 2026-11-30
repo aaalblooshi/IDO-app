@@ -23,6 +23,7 @@
      K.forEach(function(k){k.last=V[k.id]||null;(d.kpis[k.pcode]=d.kpis[k.pcode]||[]).push(k)})}),
    c.from('charters').select('id,code,status').in('code',codes).then(function(r){d.ch={};(r.data||[]).sort(function(a,b){return a.id-b.id}).forEach(function(x){if(x.status=='Approved'||!d.ch[x.code])d.ch[x.code]=x.id})}),
    c.rpc('qual_all').then(function(r){d.qual={};(r.data||[]).forEach(function(x){if(codes.indexOf(x.pcode)>-1)d.qual[x.pcode]=x})},function(){}),
+   c.from('app_settings').select('key,value').in('key',['scope_cfg','qual_cfg']).then(function(r){d.thr={};(r.data||[]).forEach(function(x){try{d.thr[x.key=='scope_cfg'?'scope':'qual']=JSON.parse(x.value)}catch(_){}})},function(){}),
    c.rpc('scope_all').then(function(r){d.scope={};(r.data||[]).forEach(function(x){if(codes.indexOf(x.pcode)>-1)d.scope[x.pcode]=x})},function(){}),
    c.rpc('fin_summary',{p_asof:RP.t}).then(function(r){(r.data||[]).forEach(function(x){d.fin[x.pcode]=x})}),
    c.from('report_notes').select('*').in('pcode',codes).eq('pf',RP.f).eq('pt',RP.t).then(function(r){(r.data||[]).forEach(function(x){d.notes[x.pcode]=x})}),
