@@ -10,7 +10,7 @@
   var ar = function () { return (document.documentElement.lang || 'ar') == 'ar'; };
   var G = function (n) { try { return Function('try{return typeof ' + n + '!="undefined"?' + n + ':null}catch(e){return null}')(); } catch (e) { return null; } };
   var st = document.createElement('style');
-  st.textContent = '.hubn{max-width:1100px;margin:10px auto 0;width:calc(100% - 28px);box-sizing:border-box;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px;-webkit-overflow-scrolling:touch}.hubn::-webkit-scrollbar{display:none}.hubn a{flex:none;display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:99px;border:1px solid #dcd6c8;background:#fff;color:#23272b;font-weight:700;font-size:13.5px;text-decoration:none;white-space:nowrap}.hubn a.on{background:#1d5f8a;border-color:#1d5f8a;color:#fff}.hubn a:hover{border-color:#1d5f8a}.hubn a.ld{opacity:.55}.hubn .hp{background:#f3efe4;border-color:#e6dcc4;font-weight:800;color:#6b4e0f;max-width:240px;overflow:hidden;text-overflow:ellipsis}.hubn i{width:1px;background:#dcd6c8;flex:none;margin:4px 2px}body.hubrec .rtabs{display:none!important}@media print{.hubn{display:none}}';
+  st.textContent = '.hubn{max-width:1100px;margin:10px auto 0;width:calc(100% - 28px);box-sizing:border-box;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px;-webkit-overflow-scrolling:touch}.hubn::-webkit-scrollbar{display:none}.hubn a{flex:none;display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:99px;border:1px solid #dcd6c8;background:#fff;color:var(--ido-ink,#23272b);font-weight:700;font-size:13.5px;text-decoration:none;white-space:nowrap}.hubn a.on{background:var(--ido-brand,#1d5f8a);border-color:var(--ido-brand,#1d5f8a);color:#fff}.hubn a:hover{border-color:var(--ido-brand,#1d5f8a)}.hubn a.ld{opacity:.55}.hubn .hp{background:#f3efe4;border-color:#e6dcc4;font-weight:800;color:#6b4e0f;max-width:240px;overflow:hidden;text-overflow:ellipsis}.hubn i{width:1px;background:#dcd6c8;flex:none;margin:4px 2px}body.hubrec .rtabs{display:none!important}@media print{.hubn{display:none}}';
   document.head.appendChild(st);
   function curPc() {
     if (!isDoc) return PC;
@@ -49,7 +49,7 @@
     var a = live.find(function (x) { return x.status == 'Approved'; }) || live[0] || rows[0];
     return a ? k + '.html#o=' + a.id : null;
   }
-  function say(m) { try { if (window.toast) return window.toast(m); } catch (e) { } var d = document.createElement('div'); d.textContent = m; d.style.cssText = 'position:fixed;inset-inline:14px;top:14px;z-index:400;background:#14324a;color:#fff;padding:11px 14px;border-radius:12px;text-align:center;font-weight:700'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 3000); }
+  function say(m) { try { if (window.toast) return window.toast(m); } catch (e) { } var d = document.createElement('div'); d.textContent = m; d.style.cssText = 'position:fixed;inset-inline:14px;top:14px;z-index:400;background:var(--ido-navy,#14324a);color:#fff;padding:11px 14px;border-radius:12px;text-align:center;font-weight:700'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 3000); }
   async function nameOf(pc) {
     if (NAMES[pc] !== undefined) return; NAMES[pc] = '';
     var sb = G('sb'); if (!sb) return;
