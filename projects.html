@@ -73,7 +73,7 @@ const D={hacc:['👤 حسابي','👤 My account'],hso:['تسجيل الخرو�
  restore:['استرجاع المشروع من الأرشيف','Restore project from archive'],archAsk:['سيتم أرشفة الميثاق والخطة وكل طلبات التغيير والتقرير الختامي لهذا المشروع. متابعة؟','The charter, plan, all change requests and the closure report of this project will be archived. Continue?'],
  gT:['صلاحيات خاصة على هذا المشروع','Special access on this project'],gUser:['اكتب اسم المستخدم…','Type a user name…'],gView:['عرض فقط','View only'],gEdit:['عرض وتعديل','View & edit'],gAdd:['إضافة','Add'],gDel:['إزالة','Remove'],
  gAll:['كل الخدمات','All services'],gNo:['لا توجد صلاحيات خاصة.','No special access.'],gUnk:['اختر مستخدمًا من القائمة.','Pick a user from the list.'],gH:['لتغطية غياب موظف أو منح اطّلاع: يرى المستخدم (أو يعدّل) الخدمات المحددة لهذا المشروع فقط.','Cover an absence or grant access: the user sees (or edits) only the selected services of this project.'],
- s_Draft:['مسودة','Draft'],s_Submitted:['مقدّم للمراجعة','Submitted'],s_Reviewed:['تمت المراجعة','Reviewed'],s_Approved:['معتمد','Approved'],s_Returned:['معاد للتعديل','Returned'],s_Rejected:['مرفوض','Rejected'],s_Office:['بانتظار قرار المكتب','With the office'],s_Cancelled:['ملغى','Cancelled'],
+ s_Draft:['مسودة','Draft'],s_Submitted:['مقدّم للمراجعة','Submitted'],s_Reviewed:['تمت المراجعة','Reviewed'],s_Approved:['معتمد','Approved'],s_Returned:['معاد للتعديل','Returned'],s_Rejected:['مرفوض','Rejected'],s_Office:['بانتظار قرار المكتب','With the office'],s_Cancelled:['ملغى','Cancelled'],s_PMO:['قيد المراجعة','Under review'],s_Await:['بانتظار الاعتماد','Awaiting approval'],
  vers:['إصدار','v'],open:['فتح','Open'],more:['+ المزيد','+ more'],
  xs:['القطاع','Sector']};
 const t=k=>(D[k]||[k,k])[lang=='ar'?0:1];
@@ -83,7 +83,7 @@ function gate(k){document.querySelectorAll('[data-i]').forEach(e=>e.textContent=
 async function run(fn,ok){try{await fn();toast(ok||t('saved'))}catch(e){toast(t('err')+(e.message||e))}}
 let SECTL=[];let me=null,ADM=false,SECS=[1,2,3,4].map(n=>['قطاع '+n,'Sector '+n]),PJ=[],CFG={},GRS=[],USR=[],TAB='act',Q='',FS='',FF='',FY='',OPEN=null;
 const SVP={charter:'charter.html',plan:'plan.html',cr:'cr.html',closure:'closure.html'};
-const stK=s=>({'Draft':'Draft','Submitted':'Submitted','Reviewed':'Reviewed','Approved':'Approved','Returned to PM':'Returned','Returned':'Returned','Rejected':'Rejected','Office Decision':'Office','Cancelled':'Cancelled'})[s]||s;
+const stK=s=>({'Draft':'Draft','Submitted':'Submitted','Reviewed':'Reviewed','Approved':'Approved','Returned to PM':'Returned','Returned':'Returned','Rejected':'Rejected','Office Decision':'Office','Cancelled':'Cancelled','PMO Review':'PMO','Awaiting Approval':'Await'})[s]||s;
 const stC=s=>s=='Approved'?'ok':(s=='Rejected'||s=='Cancelled')?'bad':'wa';
 const stT=s=>{const k='s_'+stK(s);return D[k]?t(k):s};
 async function load(){
@@ -214,7 +214,7 @@ function draw(){
  $('q').oninput=e=>{Q=e.target.value;drawList()};$('fs').onchange=e=>{FS=e.target.value;drawList()};
  if($('ff'))$('ff').onchange=e=>{FF=e.target.value;drawList()};if($('fy'))$('fy').onchange=e=>{FY=e.target.value;drawList()};
  drawList()}
-function drawList(){const r=flt();$('cnt').textContent=r.length+' '+t('count');$('list').innerHTML=r.length?r.map(card).join(''):`<div class="card mut">${t('none')}</div>`}
+function drawList(){const r=flt();$('cnt').textContent=lang=='ar'?arN(r.length,['مشروع','مشروعان','مشاريع','مشروعًا']):r.length+' '+t('count');$('list').innerHTML=r.length?r.map(card).join(''):`<div class="card mut">${t('none')}</div>`}
 load();
 </script><script>/*pwareg*/
 (function(){
@@ -452,4 +452,4 @@ function lkBlock(pc,cf){if(LKG===null){LKG=false;(async()=>{try{const r=await sb
  <label style="margin-top:6px">${lang=='ar'?'الموازنة المعتمدة وخطة الصرف':'Budget'}</label>${LOCK.sel('lkb',cf.lock_bud??null,LKG.g&&LKG.g.bud)}
  <label>${lang=='ar'?'مستهدفات المؤشرات وأوزانها':'KPI targets'}</label>${LOCK.sel('lkt',cf.lock_tgt??null,LKG.g&&LKG.g.tgt)}<div class="mut" id="lkm" data-pc="${esc(pc)}" style="margin-top:4px"></div></div>`}
 document.addEventListener('change',async e=>{const t=e.target;if(!t||(t.id!='lkb'&&t.id!='lkt'))return;const pc=($('lkm')||{}).dataset?.pc;if(!pc)return;const v=t.value===''?null:t.value=='1';const ok=await LOCK.set(pc,t.id=='lkb'?'bud':'tgt',v);if(ok){CFG[pc]=Object.assign(CFG[pc]||{pcode:pc},t.id=='lkb'?{lock_bud:v}:{lock_tgt:v});$('lkm').textContent=lang=='ar'?'✓ حُفظ':'✓ Saved'}});
-</script><script src="ido-ui.js?v=73"></script></body></html>
+</script><script src="ido-ui.js?v=74"></script></body></html>
