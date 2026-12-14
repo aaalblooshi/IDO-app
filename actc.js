@@ -96,7 +96,7 @@ async function load(){if(S.busy)return;S.busy=true;S.err='';paint();
 function build(){var td=today(),d=S.d||{},snz=d.snz||{},cfg=d.cfg||{},pd=+cfg.push_days||3,L=[],seen={};
  (d.items||[]).forEach(function(i){if(seen[i.k])return;seen[i.k]=1;L.push(norm(i,td,snz,pd))});
  /* بنود تعرفها «مطلوب منك» ولا تعرفها قائمة الخادم (نادرًا) */
- Object.keys(S.need).forEach(function(k){if(seen[k])return;var x=S.need[k];if(x.kind=='fu')return;seen[k]=1;L.push(norm({k:k,t:x.kind,ti:x.t,sub:x.sub,pc:x.pc,pn:x.pj,due:x.due,since:x.age!=null?iso(td-x.age):null},td,snz,pd))});
+ Object.keys(S.need).forEach(function(k){if(seen[k])return;var x=S.need[k];if(x.kind=='fu'||x.kind=='dap')return;seen[k]=1;L.push(norm({k:k,t:x.kind,ti:x.t,sub:x.sub,pc:x.pc,pn:x.pj,due:x.due,since:x.age!=null?iso(td-x.age):null},td,snz,pd))});
  L.forEach(function(it){var n=S.need[it.k];if(n)it.run=function(){n.run(n)};var id=String(it.k).split('|')[1];
   /* فتح البند نفسه لا القائمة */
   if(it.t=='rev'&&!n)it.run=function(){openRev(id)};
@@ -433,7 +433,7 @@ function teamH(){var D=S.team;if(!D)return S.terr?'<div class="axc-er">'+e(T('ت
 
 /* ---------- الرسم ---------- */
 var HOST=null;
-function paint(){if(!HOST||!HOST.isConnected)return;var d=S.d||{},can=(d.units||[]).length>0,n=S.L.filter(function(i){return i.st!='snz'}).length;if(!can&&S.tab=='unit')S.tab='me';
+function paint(){if(!HOST||!HOST.isConnected)return;var d=S.d||{},can=(d.units||[]).length>0,n=S.L.filter(function(i){return i.st=='late'||i.st=='now'}).length;if(!can&&S.tab=='unit')S.tab='me';
  var h='<div class="axc-h"><b>📌 '+T('مركز الإجراءات','Action centre')+'</b>'+(can?'<span class="axc-tb" role="tablist"><button type="button" role="tab" data-tab="me" class="'+(S.tab=='me'?'on':'')+'">'+(S.view?'👁 '+e(String(S.view.name||'').split(/\s+/)[0]):T('المطلوب مني','Needs me'))+(n?'<i>'+n+'</i>':'')+'</button><button type="button" role="tab" data-tab="unit" class="'+(S.tab=='unit'?'on':'')+'">👥 '+T('وحدتي','My unit')+'</button></span>':'')+
   '<button type="button" class="axc-rf" data-rf title="'+T('تحديث','Refresh')+'">'+(S.busy||S.tbusy?'⏳':'⟳')+'</button></div>';
  h+=S.tab=='unit'?teamH():meH();

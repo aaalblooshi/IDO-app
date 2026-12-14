@@ -289,7 +289,7 @@ const RMST={Draft:['مسودة لم تُقدَّم','Draft not submitted'],'Retu
 const RMPG={charter:'charter.html',plan:'plan.html',cr:'cr.html',closure:'closure.html'};
 async function rmLoad(){RM.err='';try{const r=await sb.rpc('office_pending');if(r.error)throw r.error;RM.d=r.data||{services:[],tasks:[]}}catch(e){RM.err=String((e&&e.message)||e);RM.d={services:[],tasks:[]}}if(TAB=='rem')draw()}
 async function rmLogLoad(){try{const r=await sb.rpc('office_reminder_log',{p_item:null});RM.log=r.error?[]:(r.data||[])}catch(_){RM.log=[]}if(TAB=='rem')draw()}
-const rmAgo=s=>{if(!s)return '';const h=Math.round((Date.now()-new Date(s))/36e5);return h<1?P('قبل دقائق','minutes ago'):h<24?P('قبل '+h+' ساعة',h+'h ago'):P('قبل '+Math.round(h/24)+' يوم',Math.round(h/24)+'d ago')};
+const rmAgo=s=>{if(!s)return '';const h=Math.round((Date.now()-new Date(s))/36e5);return h<1?P('قبل دقائق','minutes ago'):h<24?P('قبل '+h+' ساعة',h+'h ago'):P('قبل '+arN(Math.round(h/24),['يوم','يومان','أيام','يومًا']),Math.round(h/24)+'d ago')};
 function rmItems(){if(!RM.d)return [];const q=RM.q.trim().toLowerCase();
  let L=RM.v=='sv'?RM.d.services:RM.d.tasks;
  L=L.filter(x=>{const who=RM.v=='sv'?(x.holders||[]).map(h=>h.name).join(' '):((x.owner&&x.owner.name)||x.owner_txt||'');
@@ -975,4 +975,4 @@ var n=0;(function w(){if(typeof sb!=='undefined'&&sb&&sb.auth){pull();try{sb.aut
 function paint(){try{document.querySelectorAll('a[href="inbox.html"]').forEach(function(a){var b=a.querySelector('.eb');if(!N){if(b)b.remove();return}if(!b){b=document.createElement('b');b.className='eb';a.appendChild(b)}b.textContent=N})}catch(e){}}
 function load(){try{if(typeof sb==='undefined'||!sb||!sb.auth)return;sb.auth.getSession().then(function(r){var u=r&&r.data&&r.data.session&&r.data.session.user;if(!u)return;var q=ad===null?sb.from('profiles').select('role').eq('id',u.id).single().then(function(p){ad=!!(p&&p.data&&p.data.role=='admin')}):Promise.resolve();return q.then(function(){if(!ad)return;return sb.from('escalations').select('id',{count:'exact',head:true}).eq('status','pending').then(function(c){N=(c&&c.count)||0;paint()})})}).catch(function(){})}catch(e){}}
 setTimeout(load,900);setInterval(load,60000);setInterval(paint,2000)})();</script>
-<script src="halt.js?v=5"></script><script src="ovx.js?v=15"></script><script src="feat.js?v=4"></script><script src="revx.js?v=9"></script><script src="lockx.js?v=5"></script><script src="decx.js?v=5"></script><script src="ido-ui.js?v=71"></script></body></html>
+<script src="halt.js?v=5"></script><script src="ovx.js?v=16"></script><script src="feat.js?v=4"></script><script src="revx.js?v=9"></script><script src="lockx.js?v=5"></script><script src="decx.js?v=5"></script><script src="ido-ui.js?v=72"></script></body></html>

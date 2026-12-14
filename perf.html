@@ -188,7 +188,7 @@ const pf=(a,b)=>b?Math.round(100*a/b):0;
 const depN=(s,d)=>d?(((DEPS[s-1]||[])[d-1])||[])[lang=='ar'?0:1]||'':'';
 const unitN=u=>{if(!u.org_sector)return t('nounit');const s=secN(u.org_sector),d=depN(u.org_sector,u.org_dept);return [s,d,u.org_section].filter(Boolean).join(' — ')};
 const hl=u=>u.t_late>0&&u.t_open&&u.t_late/u.t_open>=.3||u.pend_old>0?'bad':(u.t_late>0||u.pend>0||u.t_stale>0)?'wa':'ok';
-const ago=d=>{if(!d)return t('noact');const n=TODAY-dn(String(d).slice(0,10));return n<=0?t('today'):lang=='ar'?'قبل '+n+' يوم':n+'d ago'};
+const ago=d=>{if(!d)return t('noact');const n=TODAY-dn(String(d).slice(0,10));return n<=0?t('today'):lang=='ar'?'قبل '+arN(n,['يوم','يومان','أيام','يومًا']):n+'d ago'};
 const gkey=(u,g)=>g=='sector'?String(u.org_sector||0):g=='dept'?(u.org_sector||0)+':'+(u.org_dept||0):(u.org_sector||0)+':'+(u.org_dept||0)+':'+(u.org_section||'');
 const glab=(u,g)=>{if(!u.org_sector)return t('nounit');const s=secN(u.org_sector),d=depN(u.org_sector,u.org_dept);
  if(g=='sector')return s;if(g=='dept')return d?s+' — '+d:s+' — '+t('nodept');return (d?d:s)+' — '+(u.org_section||t('nosec'))};
@@ -518,4 +518,4 @@ var n=0;(function w(){if(typeof sb!=='undefined'&&sb&&sb.auth){pull();try{sb.aut
 function paint(){try{document.querySelectorAll('a[href="inbox.html"]').forEach(function(a){var b=a.querySelector('.eb');if(!N){if(b)b.remove();return}if(!b){b=document.createElement('b');b.className='eb';a.appendChild(b)}b.textContent=N})}catch(e){}}
 function load(){try{if(typeof sb==='undefined'||!sb||!sb.auth)return;sb.auth.getSession().then(function(r){var u=r&&r.data&&r.data.session&&r.data.session.user;if(!u)return;var q=ad===null?sb.from('profiles').select('role').eq('id',u.id).single().then(function(p){ad=!!(p&&p.data&&p.data.role=='admin')}):Promise.resolve();return q.then(function(){if(!ad)return;return sb.from('escalations').select('id',{count:'exact',head:true}).eq('status','pending').then(function(c){N=(c&&c.count)||0;paint()})})}).catch(function(){})}catch(e){}}
 setTimeout(load,900);setInterval(load,60000);setInterval(paint,2000)})();</script>
-<script src="ido-ui.js?v=71"></script></body></html>
+<script src="ido-ui.js?v=72"></script></body></html>

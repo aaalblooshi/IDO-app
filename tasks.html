@@ -297,7 +297,7 @@ const legend=()=>`<div class="stp">${['fut','prog','late','done'].map(k=>`<span 
 /* ---- tasks v2: hero, sections, compact cards ---- */
 const PCOL=['#1d5f8a','#8a4fbf','#c27a0e','#0a7d6a','#c2410c','#2b8fc9','#6b7a1f','#b0306a'];
 function pcol(pid){let h=0;String(pid).split('').forEach(c=>h=(h*31+c.charCodeAt(0))>>>0);return PCOL[h%PCOL.length]}
-const pini=s=>{const w=String(s||'').trim().split(/\s+/).filter(Boolean);return w.length>1?w[0][0]+w[1][0]:(w[0]||'').slice(0,2)};
+const pini=s=>{const w=String(s||'').replace(/^[^\p{L}\p{N}]+/u,'').replace(/^(تجريبي|Demo)\s*:\s*/,'').trim().split(/\s+/).filter(x=>/[\p{L}\p{N}]/u.test(x));const f=x=>Array.from(x.replace(/[^\p{L}\p{N}]/gu,''))[0]||'';return w.length>1?f(w[0])+f(w[1]):Array.from(w[0]||'').slice(0,2).join('')};
 function ring(p,col){p=clamp(Math.round(+p||0),0,100);const C=2*Math.PI*19;return `<span class="rg" style="--rc:${col}" aria-label="${p}%"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/><circle class="v" cx="22" cy="22" r="19" stroke-dasharray="${(C*p/100).toFixed(1)} 999"/></svg><b class="num">${p}%</b></span>`}
 function hero(){const ar=lang=='ar',T=(a,e)=>ar?a:e,lv=leaves(scope()),c=k=>lv.filter(r=>tabFs(r,k)).length;
  const L=c('late'),S=c('soon'),W=c('week'),M=c('mdone'),team=MODE=='team';
@@ -1238,4 +1238,4 @@ var n=0;(function w(){if(typeof sb!=='undefined'&&sb&&sb.auth){pull();try{sb.aut
 function paint(){try{document.querySelectorAll('a[href="inbox.html"]').forEach(function(a){var b=a.querySelector('.eb');if(!N){if(b)b.remove();return}if(!b){b=document.createElement('b');b.className='eb';a.appendChild(b)}b.textContent=N})}catch(e){}}
 function load(){try{if(typeof sb==='undefined'||!sb||!sb.auth)return;sb.auth.getSession().then(function(r){var u=r&&r.data&&r.data.session&&r.data.session.user;if(!u)return;var q=ad===null?sb.from('profiles').select('role').eq('id',u.id).single().then(function(p){ad=!!(p&&p.data&&p.data.role=='admin')}):Promise.resolve();return q.then(function(){if(!ad)return;return sb.from('escalations').select('id',{count:'exact',head:true}).eq('status','pending').then(function(c){N=(c&&c.count)||0;paint()})})}).catch(function(){})}catch(e){}}
 setTimeout(load,900);setInterval(load,60000);setInterval(paint,2000)})();</script>
-<script src="netdiag.js?v=7"></script><script src="bkd.js?v=2"></script><script src="xlupd.js?v=20"></script><script src="collab.js?v=3"></script><script src="ido-ui.js?v=71"></script></body></html>
+<script src="netdiag.js?v=7"></script><script src="bkd.js?v=2"></script><script src="xlupd.js?v=20"></script><script src="collab.js?v=3"></script><script src="ido-ui.js?v=72"></script></body></html>

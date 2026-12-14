@@ -766,6 +766,8 @@ window.IDOASK=function(msg,o){o=o||{};return new Promise(function(res){
  function boot(){pend();label();try{new MutationObserver(sched).observe(document.body,{childList:true,subtree:true})}catch(_){}}
  if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
+/* مطابقة العدد والمعدود بالعربية: arN(n,['مؤشر','مؤشران','مؤشرات','مؤشرًا']) */
+window.arN=function(n,w){n=+n||0;var m=n%100;if(n==1)return w[0]+' '+(w[4]||'واحد');if(n==2)return w[1];if(m>=3&&m<=10)return n+' '+w[2];if(m==0||m==1||m==2)return n+' '+w[0];return n+' '+w[3]};
 window.idoConfirm=function(m,o){return window.IDOCONF?IDOCONF(m,o):Promise.resolve(confirm(m))};
 window.idoPrompt=function(m,def,o){o=o||{};o.def=def;if(o.req==null)o.req=true;return window.IDOASK?IDOASK(m,o):Promise.resolve(prompt(m,def))};
 /* ===== رموز التصميم الموحّدة (انظر DESIGN.md). القيم = الألوان الحالية نفسها؛ كل استخدام يحمل القيمة الاحتياطية ذاتها ===== */
