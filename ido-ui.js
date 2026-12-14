@@ -768,6 +768,12 @@ window.IDOASK=function(msg,o){o=o||{};return new Promise(function(res){
 })();
 /* مطابقة العدد والمعدود بالعربية: arN(n,['مؤشر','مؤشران','مؤشرات','مؤشرًا']) */
 window.arN=function(n,w){n=+n||0;var m=n%100;if(n==1)return w[0]+' '+(w[4]||'واحد');if(n==2)return w[1];if(m>=3&&m<=10)return n+' '+w[2];if(m==0||m==1||m==2)return n+' '+w[0];return n+' '+w[3]};
+/* Escape يغلق أعلى نافذة منبثقة مفتوحة (يضغط زر الإغلاق نفسه) */
+(function(){if(window.__idoEsc)return;window.__idoEsc=1;
+ document.addEventListener('keydown',function(e){if(e.key!=='Escape'||e.defaultPrevented)return;if(document.querySelector('.idodlg'))return;
+  var W=innerWidth,H=innerHeight,c=[].slice.call(document.querySelectorAll('body *')).filter(function(el){if(!el.offsetParent&&getComputedStyle(el).position!=='fixed')return false;var cs=getComputedStyle(el);if(cs.position!=='fixed'||cs.display==='none'||cs.visibility==='hidden')return false;var r=el.getBoundingClientRect();return r.width>W*.5&&r.height>H*.5});
+  for(var i=c.length-1;i>=0;i--){var b=[].slice.call(c[i].querySelectorAll('button,[role=button],a,span')).filter(function(x){var t=(x.textContent||'').trim(),a=(x.getAttribute('aria-label')||x.title||'');return x.getClientRects().length&&(/^[×✕✖]$/.test(t)||/إغلاق|close/i.test(a)&&t.length<3)});if(b.length){var el=c[i],bt=b[0];setTimeout(function(){if(el.isConnected&&getComputedStyle(el).display!=='none'&&bt.isConnected&&bt.getClientRects().length)bt.click()},0);return}}
+ },false)})();
 window.idoConfirm=function(m,o){return window.IDOCONF?IDOCONF(m,o):Promise.resolve(confirm(m))};
 window.idoPrompt=function(m,def,o){o=o||{};o.def=def;if(o.req==null)o.req=true;return window.IDOASK?IDOASK(m,o):Promise.resolve(prompt(m,def))};
 /* ===== رموز التصميم الموحّدة (انظر DESIGN.md). القيم = الألوان الحالية نفسها؛ كل استخدام يحمل القيمة الاحتياطية ذاتها ===== */
