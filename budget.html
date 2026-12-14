@@ -75,7 +75,8 @@ button.sm{padding:4px 12px;font-size:13px}
 @media(max-width:560px){.modes,.yrs{grid-template-columns:1fr 1fr}}
 .mg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}@media(max-width:700px){.mg{grid-template-columns:repeat(3,1fr)}}.mc{border:1px solid var(--line);border-radius:10px;padding:6px 8px}.mc span{display:block;font-size:12px;color:var(--mut);font-weight:700}.mc input{padding:5px 7px;direction:ltr;text-align:end}.mc b{display:block;text-align:end}.mc.fu{opacity:.5}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}@media(max-width:700px){.g3,.g4{grid-template-columns:1fr 1fr}}
-label.btnl{display:inline-flex;align-items:center;gap:4px;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;cursor:pointer;margin:0;font-size:14px}</style></head><body>
+label.btnl{display:inline-flex;align-items:center;gap:4px;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;cursor:pointer;margin:0;font-size:14px}</style><script>window.arN=window.arN||function(n,w){n=+n||0;var m=n%100;if(n==1)return w[0]+' '+(w[4]||'واحد');if(n==2)return w[1];if(m>=3&&m<=10)return n+' '+w[2];if(m<=2)return n+' '+w[0];return n+' '+w[3]};</script>
+</head><body>
 <div class="top"><button onclick="location.href='myprojects.html'">⬅ <span data-i="home"></span></button><b data-i="title"></b><span class="hgrp"><a class="hbtn" href="account.html" data-i="hacc"></a><button class="hbtn" id="lb" onclick="toggleLang()">EN</button><button class="hbtn" data-i="hso" onclick="sb.auth.signOut().then(()=>{location.href='./'})"></button></span></div>
 <main id="app"></main><div id="toast"></div>
 <script>

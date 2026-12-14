@@ -74,7 +74,8 @@ button:disabled{opacity:.5;cursor:default}
 .dr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:7px 0;border-bottom:1px dashed #eee6d3}.dr .dl{flex:1;min-width:220px;display:flex;gap:8px;align-items:center;margin:0;font-weight:400}.dr .dl input{width:auto}
 .fmt{font-size:12px;font-weight:800;border-radius:6px;padding:1px 7px;background:#e8f0fb;color:#1f4e8c}.op{text-decoration:none;font-weight:800;color:var(--mut)}
 .fl{padding:4px 28px 6px 0;display:flex;flex-direction:column;gap:2px}[dir=ltr] .fl{padding:4px 0 6px 28px}.fl label{display:flex;gap:6px;align-items:center;margin:0;font-weight:400;font-size:13.5px}.fl input{width:auto}
-</style></head><body>
+</style><script>window.arN=window.arN||function(n,w){n=+n||0;var m=n%100;if(n==1)return w[0]+' '+(w[4]||'واحد');if(n==2)return w[1];if(m>=3&&m<=10)return n+' '+w[2];if(m<=2)return n+' '+w[0];return n+' '+w[3]};</script>
+</head><body>
 <div class="top"><button onclick="location.href='control.html'">⬅ <span data-i="home"></span></button><b data-i="title"></b><span class="hgrp"><a class="hbtn" href="account.html" data-i="hacc"></a><button class="hbtn" id="lb" onclick="toggleLang()">EN</button><button class="hbtn" data-i="hso" onclick="sb.auth.signOut().then(()=>{location.href='./'})"></button></span></div>
 <main id="app"></main><div id="toast"></div>
 <script>

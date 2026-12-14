@@ -87,6 +87,7 @@ main{max-width:1020px}
 .stk{position:sticky;top:96px;z-index:3;background:var(--bg);padding:6px 0}
 @media print{.top,.tabs,#gnav,.row button,.hm,#hd2,.bar{display:none!important}}
 </style>
+<script>window.arN=window.arN||function(n,w){n=+n||0;var m=n%100;if(n==1)return w[0]+' '+(w[4]||'واحد');if(n==2)return w[1];if(m>=3&&m<=10)return n+' '+w[2];if(m<=2)return n+' '+w[0];return n+' '+w[3]};</script>
 </head><body>
 <div class="top"><button onclick="location.href='index.html'">⬅ <span data-i="home"></span></button><b data-i="title"></b><span class="hgrp"><a class="hbtn" href="account.html" data-i="hacc"></a><button class="hbtn" id="lb" onclick="toggleLang()">EN</button><button class="hbtn" data-i="hso" onclick="sb.auth.signOut().then(()=>{location.href='./'})"></button></span></div>
 <main id="app"></main><div id="toast"></div>
