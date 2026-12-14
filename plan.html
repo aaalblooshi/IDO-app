@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#23272b">
-<title>Project Plan</title><script src="halt.js?v=5"></script><!--pwa--><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="التطوير المؤسسي"><!--/pwa-->
+<title>Project Plan</title><script src="halt.js?v=6"></script><!--pwa--><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="التطوير المؤسسي"><!--/pwa-->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -586,8 +586,8 @@ const W=[
 ["l_archived","Archived","تمت الأرشفة"],
 ["l_restored","Restored from archive","تم الاسترجاع من الأرشيف"],
 ["l_reminded","Reminder sent","تم إرسال تذكير"],
-["hello","Hello","مرحباً"],
-["c_action","Needs my action","بانتظار إجراءك"],
+["hello","Hello","مرحبًا"],
+["c_action","Needs my action","بانتظار إجرائك"],
 ["c_mine","My requests in progress","طلباتي الجارية"],
 ["c_mineA","All in progress","كل الطلبات الجارية"],
 ["c_returned","Returned","معادة للتعديل"],
@@ -669,7 +669,7 @@ const W=[
 ["barTitle", "Project Plans", "خطط المشاريع"],
 ["requests", "All plans", "كل الخطط"],
 ["allReq", "All plans", "كل الخطط"],
-["newReq", "+ New plan", "+ خطة جديد"],
+["newReq", "+ New plan", "+ خطة جديدة"],
 ["noReq", "No plans yet.", "لا توجد خطط بعد."],
 ["myReqs", "Plans I’m involved in", "الخطط المرتبطة بي"],
 ["c_mine", "My plans in progress", "خططي الجارية"],
@@ -1334,7 +1334,7 @@ function whoOf(x){const r=x.r,st=r.status,nm=s2=>x.sg.filter(s=>s.stage==s2&&s.s
  if(st=='Awaiting Approval')return nm('approved');
  return ''}
 function rowH(x,rem){const r=x.r,s=STEP[r.status],f=FIN(r.status);
- return `<div class="item"><div class="top"><b>${esc(r.code)} · ${esc(r.data.pname||'')}</b><span class="pls">${pillS(r.status)}${x.del?delB():''}</span></div><div class="pg">${[0,1,2,3,4].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div><div class="mut">${t('createdCol')}: ${esc(users[r.created_by]?.full_name||'')}${f?'':` · ${t('with')}: ${esc(whoOf(x))} · ${ARN(x.days+' '+t('wdayW'))}${HOLD.includes(r.status)?` <span class="sla ${x.late?'late':''}">${x.late?ARN(t('slaLate').replace('{n}',x.late)):ARN(t('slaOk').replace('{n}',SLA))}</span>`:''}`}${x.rel.length?` · ${x.rel.map(k=>t('r_'+k)).join(' / ')}`:''}</div><div class="row" style="margin-top:6px">${x.act?`<span class="pill act">${t(x.act)}</span>`:''}<button class="sm" onclick="openCR(${r.id})">${t('open')}</button></div></div>`}
+ return `<div class="item"><div class="top"><b>${esc(r.code)}${r.data.pname?' · '+esc(r.data.pname):` <span style="font-weight:400;color:#6b6f76">(${lang=='ar'?'بلا اسم بعد':'untitled'})</span>`}</b><span class="pls">${pillS(r.status)}${x.del?delB():''}</span></div><div class="pg">${[0,1,2,3,4].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div><div class="mut">${t('createdCol')}: ${esc(users[r.created_by]?.full_name||'')}${f?'':` · ${t('with')}: ${esc(whoOf(x))} · ${ARN(x.days+' '+t('wdayW'))}${HOLD.includes(r.status)?` <span class="sla ${x.late?'late':''}">${x.late?ARN(t('slaLate').replace('{n}',x.late)):ARN(t('slaOk').replace('{n}',SLA))}</span>`:''}`}${x.rel.length?` · ${x.rel.map(k=>t('r_'+k)).join(' / ')}`:''}</div><div class="row" style="margin-top:6px">${x.act?`<span class="pill act">${t(x.act)}</span>`:''}<button class="sm" onclick="openCR(${r.id})">${t('open')}</button></div></div>`}
 function passF(x,f){const r=x.r,adm=me.role=='admin';
  if(!f)return true;
  if(f=='action')return !!x.act;
@@ -1404,7 +1404,7 @@ async function listView(){curView=listView;editing=false;
  const {data}=await sb.from('plans').select('*').order('id',{ascending:false});
  const DP=await loadDelP();
  const adm=me.role=='admin',act=(data||[]).filter(r=>!r.archived),arc=(data||[]).filter(r=>r.archived),rows=adm&&showArch?arc:act;
- app.innerHTML=bar()+`<div class="card"><div class="top"><h2>${t('allReq')}</h2>${canNew()?`<button class="p" onclick="pickView()">${t('newReq')}</button>`:''}</div>${adm?`<div class="row" style="margin:0 0 10px"><button class="${showArch?'':'p'}" onclick="setTab(false)">${t('tabActive')} (${act.length})</button><button class="${showArch?'p':''}" onclick="setTab(true)">${t('tabArch')} (${arc.length})</button></div>`:''}${rows.map(r=>`<div class="item"><div class="top"><b>${esc(r.data.pname||'—')}</b><span class="pls">${pillS(r.status)}${DP.has(r.id)?delB():''}</span></div><div class="mut"><span dir="ltr">${esc(r.code||'')} · ${esc(r.doc_no)}</span> · ${t('version')} ${r.version} · ${t('createdCol')}: ${esc(users[r.created_by]?.full_name||'')}</div><div class="mut">${ad((r.data.tasks||[]).length)} ${t('pl_tasks')}</div><div class="row" style="margin-top:6px"><button class="sm" onclick="openCR(${r.id})">${t('open')}</button></div></div>`).join('')||`<div class="mut">${t('noReq')}</div>`}</div>`}
+ app.innerHTML=bar()+`<div class="card"><div class="top"><h2>${t('allReq')}</h2>${canNew()?`<button class="p" onclick="pickView()">${t('newReq')}</button>`:''}</div>${adm?`<div class="row" style="margin:0 0 10px"><button class="${showArch?'':'p'}" onclick="setTab(false)">${t('tabActive')} (${act.length})</button><button class="${showArch?'p':''}" onclick="setTab(true)">${t('tabArch')} (${arc.length})</button></div>`:''}${rows.map(r=>`<div class="item"><div class="top"><b>${esc(r.data.pname||'—')}</b><span class="pls">${pillS(r.status)}${DP.has(r.id)?delB():''}</span></div><div class="mut"><span dir="ltr">${esc(r.code||'')} · ${esc(r.doc_no)}</span> · ${t('version')} ${r.version} · ${t('createdCol')}: ${esc(users[r.created_by]?.full_name||'')}</div><div class="mut">${lang=='ar'?ad(arN((r.data.tasks||[]).length,['نشاط','نشاطان','أنشطة','نشاطًا'])).replace(/^٠ نشاط$|^0 نشاط$/,'لا أنشطة'):(r.data.tasks||[]).length+' '+t('pl_tasks')}</div><div class="row" style="margin-top:6px"><button class="sm" onclick="openCR(${r.id})">${t('open')}</button></div></div>`).join('')||`<div class="mut">${t('noReq')}</div>`}</div>`}
 function draftBox(){pickView()}
 async function goDraft(){await pickView()}
 async function adminDraft(){}
@@ -2128,7 +2128,7 @@ function impApply(mode){const im=PL.imp;if(!im||im.errs.length)return;snap();
 function impH(){if(!PL.xl&&!PL.imp)return '';const im=PL.imp,a=lang=='ar';
  const ex=xlSample().slice(0,8);const hd=xlH().slice(0,7);
  if(im){return `<div class="shov" onclick="if(event.target==this)xlClose()"><div class="shb" id="xlbox"><div class="top"><b>${t('pl_xPrev')}</b><button class="sm" onclick="xlClose()">✕</button></div>
-  <div class="${im.errs.length?'warn':'okb'}">${im.errs.length?`⛔ ${ad(im.errs.length)} ${t('pl_ckErr')}`:`✔ ${ad(im.tasks.length)} ${t('pl_xTasks')} · ${ad(im.levels)} ${t('pl_xLv')}`}</div>
+  <div class="${im.errs.length?'warn':'okb'}">${im.errs.length?`⛔ ${ad(im.errs.length)} ${t('pl_ckErr')}`:`✔ ${lang=='ar'?ad(arN(im.tasks.length,['نشاط','نشاطان','أنشطة','نشاطًا'])):im.tasks.length+' '+t('pl_xTasks')} · ${ad(im.levels)} ${t('pl_xLv')}`}</div>
   ${im.errs.slice(0,15).map(e=>`<div class="ce">⛔ ${esc(e)}</div>`).join('')}${im.warns.slice(0,15).map(e=>`<div class="cw">⚠ ${esc(e)}</div>`).join('')}${im.warns.length>15?`<div class="mut">… ${ad(im.warns.length-15)}</div>`:''}
   <div class="row" style="margin-top:12px">${im.errs.length?`<button class="p" onclick="PL.imp=null;renderPlan()">${t('pl_xBack')}</button>`:(T().length?`<button class="p" onclick="impApply('replace')">${t('pl_xReplace')}</button><button onclick="impApply('append')">${t('pl_xAppend')}</button>`:`<button class="p" onclick="impApply('replace')">${t('pl_xApply')}</button>`)}<button onclick="xlClose()">${t('cancel')}</button></div></div></div>`}
  return `<div class="shov" onclick="if(event.target==this)xlClose()"><div class="shb" id="xlbox"><div class="top"><b>${t('pl_xTitle')}</b><button class="sm" onclick="xlClose()">✕</button></div>

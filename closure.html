@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#23272b">
-<title>Project Closure Report</title><script src="halt.js?v=5"></script><!--pwa--><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="التطوير المؤسسي"><!--/pwa-->
+<title>Project Closure Report</title><script src="halt.js?v=6"></script><!--pwa--><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="التطوير المؤسسي"><!--/pwa-->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -377,8 +377,8 @@ const W=[
 ["l_archived","Archived","تمت الأرشفة"],
 ["l_restored","Restored from archive","تم الاسترجاع من الأرشيف"],
 ["l_reminded","Reminder sent","تم إرسال تذكير"],
-["hello","Hello","مرحباً"],
-["c_action","Needs my action","بانتظار إجراءك"],
+["hello","Hello","مرحبًا"],
+["c_action","Needs my action","بانتظار إجرائك"],
 ["c_mine","My requests in progress","طلباتي الجارية"],
 ["c_mineA","All in progress","كل الطلبات الجارية"],
 ["c_returned","Returned","معادة للتعديل"],
@@ -581,7 +581,7 @@ const W=[
 ["addItem", "+ Add item", "+ إضافة بند"],
 ["dupCl", "A closure report already exists for this project ({c} - {s}). Press OK to create another one anyway, or Cancel to open the existing report instead.", "يوجد تقرير ختامي لهذا المشروع ({c} - {s}).\nاضغط «موافق» لإنشاء تقرير آخر رغم ذلك، أو «إلغاء» لفتح التقرير الموجود."],
 ["pickCh", "Select an approved project (charter) to fill the details", "اختر مشروعًا معتمدًا من ميثاق المشروع لتعبئة بيانات التقرير تلقائيًا"],
-["assignDraft", "Draft for a preparer", "مسودة لمنشئ"],
+["assignDraft", "Draft for a user", "مسودة لمستخدم"],
 ["assignTo", "Preparer who will complete it", "المنشئ الذي سيُكمل التقرير"],
 ["assignPick", "— Select user —", "— اختر المستخدم —"],
 ["assignOr", "Or type the project name", "أو اكتب اسم المشروع"],
@@ -781,7 +781,7 @@ function whoOf(x){const r=x.r,st=r.status,nm=s2=>x.sg.filter(s=>s.stage==s2&&s.s
  if(st=='Awaiting Approval')return nm('approved');
  return ''}
 function rowH(x,rem){const r=x.r,s=STEP[r.status],f=FIN(r.status);
- return `<div class="item"><div class="top"><b>${esc(r.code)} · ${esc(r.data.pname||'')}</b><span class="pls">${pillS(r.status)}${x.del?delB():''}</span></div><div class="pg">${[0,1,2,3,4].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div><div class="mut">${t('createdCol')}: ${esc(users[r.created_by]?.full_name||'')}${f?'':` · ${t('with')}: ${esc(whoOf(x))} · ${ARN(x.days+' '+t('wdayW'))}${HOLD.includes(r.status)?` <span class="sla ${x.late?'late':''}">${x.late?ARN(t('slaLate').replace('{n}',x.late)):ARN(t('slaOk').replace('{n}',SLA))}</span>`:''}`}${x.rel.length?` · ${x.rel.map(k=>t('r_'+k)).join(' / ')}`:''}</div><div class="row" style="margin-top:6px">${x.act?`<span class="pill act">${t(x.act)}</span>`:''}<button class="sm" onclick="openCR(${r.id})">${t('open')}</button></div></div>`}
+ return `<div class="item"><div class="top"><b>${esc(r.code)}${r.data.pname?' · '+esc(r.data.pname):` <span style="font-weight:400;color:#6b6f76">(${lang=='ar'?'بلا اسم بعد':'untitled'})</span>`}</b><span class="pls">${pillS(r.status)}${x.del?delB():''}</span></div><div class="pg">${[0,1,2,3,4].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div><div class="mut">${t('createdCol')}: ${esc(users[r.created_by]?.full_name||'')}${f?'':` · ${t('with')}: ${esc(whoOf(x))} · ${ARN(x.days+' '+t('wdayW'))}${HOLD.includes(r.status)?` <span class="sla ${x.late?'late':''}">${x.late?ARN(t('slaLate').replace('{n}',x.late)):ARN(t('slaOk').replace('{n}',SLA))}</span>`:''}`}${x.rel.length?` · ${x.rel.map(k=>t('r_'+k)).join(' / ')}`:''}</div><div class="row" style="margin-top:6px">${x.act?`<span class="pill act">${t(x.act)}</span>`:''}<button class="sm" onclick="openCR(${r.id})">${t('open')}</button></div></div>`}
 function passF(x,f){const r=x.r,adm=me.role=='admin';
  if(!f)return true;
  if(f=='action')return !!x.act;

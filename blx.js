@@ -20,7 +20,7 @@ var BL={on:false,M:{},p:null,
  /* زر «القياس على» — fn اسم دالة عامة تُستدعى بعد التبديل */
  switchHTML:function(fn){if(!this.on)return '';css();var m=this.mode();return '<span class="blsw noprint"><span>'+T('القياس على:','Measure against:')+'</span><span class="g" role="group"><button type="button" class="'+(m=='cur'?'on':'')+'" onclick="BL.set(\'cur\');'+fn+'()">'+T('الخطة الحالية','Current plan')+'</button><button type="button" class="'+(m=='bl'?'on':'')+'" onclick="BL.set(\'bl\');'+fn+'()">'+T('خط الأساس','Baseline')+'</button></span></span>'},
  note:function(){return this.mode()=='bl'?'<span class="blnote">📐 '+T('الأرقام المخططة محسوبة على خط الأساس','Planned figures use the baseline')+'</span>':''},
- slipTxt:function(n){if(n==null)return '—';n=+n;if(!n)return T('في موعده الأصلي','On the original date');return n>0?T('متأخر '+n+' يومًا عن الأصل','+'+n+' d late'):T('أبكر '+(-n)+' يومًا من الأصل',(-n)+' d early')},
+ slipTxt:function(n){if(n==null)return '—';n=+n;if(!n)return T('في موعده الأصلي','On the original date');return n>0?T('متأخر '+(window.arN?arN(n,['يوم','يومان','أيام','يومًا']):n+' يومًا')+' عن الأصل','+'+n+' d late'):T('أبكر '+(window.arN?arN((-n),['يوم','يومان','أيام','يومًا']):(-n)+' يومًا')+' من الأصل',(-n)+' d early')},
  /* بطاقة صفحة المشروع */
  card:async function(pc,client){if(!this.on)return '';var c=client||window.sb,d;try{var r=await c.rpc('bl_project',{pc:pc});d=r&&r.data}catch(_){return ''}if(!d||!d.on)return '';css();
   if(d.none)return '<div class="card blcd"><h3>📐 '+T('مقارنة بخط الأساس','Compared with the baseline')+'</h3><div class="s">'+T('لا يوجد خط أساس لهذا المشروع بعد (لا توجد خطة معتمدة).','No baseline yet (no approved plan).')+'</div></div>';
