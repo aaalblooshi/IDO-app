@@ -651,12 +651,13 @@ const resetHome=()=>run(async()=>{await setS('home_cfg','');SET.home_cfg='';HC=n
 const SECS=[
  ['gen','⚙️',['عام','General'],/صفحات الإعدادات|Settings pages|الصفحة الرئيسية|Home layout|القوائم المنسدلة|Drop-down|أيام العمل|Working days|المرفقات|Attachments|الأوزان|Weights|قائمة المحفظة|Portfolio menu/i],
  ['flow','🔄',['الخدمات وسير العمل','Services & workflow'],/التحديث عبر Excel|Excel updates|مصدر الموازنات|Budget source|^(🧩 )?الخدمات$|^Services$|مدد إنجاز|SLA|turnaround|التصعيد|Escalation|قواعد المهام المتأخرة|Late-task rules|هدف الأداء العام|Performance target|الإنابة|Proxy|Delegat|رحلة المتعامل|journey|^التحكم|^Control/i],
- ['eval','📊',['التقييم والتقارير','Evaluation & reports'],/سجل الإنجاز|Achievement record|نموذج تقييم|Evaluation model|نتائج التقييم|rating|الملخص الأسبوعي|Weekly digest|التقرير الشهري|Monthly report|التقرير الشامل|Comprehensive report|مؤشر الالتزام بالنطاق|Scope adherence|مؤشر جودة المخرجات|Deliverable quality|المخرجات المعتمدة للمهام|Approved task deliverables|عرض خط الأساس|Baseline view|قفل الموازنة والمستهدفات بعد الاعتماد|Lock budgets and targets|الخصائص الاختيارية|Optional features/i],
+ ['eval','📊',['التقييم والتقارير','Evaluation & reports'],/سجل الإنجاز|Achievement record|نموذج تقييم|Evaluation model|نتائج التقييم|rating|الملخص الأسبوعي|Weekly digest|التقرير الشهري|Monthly report|مؤشر الالتزام بالنطاق|Scope adherence|مؤشر جودة المخرجات|Deliverable quality|المخرجات المعتمدة للمهام|Approved task deliverables|عرض خط الأساس|Baseline view|قفل الموازنة والمستهدفات بعد الاعتماد|Lock budgets and targets|الخصائص الاختيارية|Optional features/i],
  ['note','🔔',['التنبيهات والبريد الإلكتروني','Notifications & email'],/تنبيهات البريد|Email alerts|إعدادات البريد|Mail &|Mail and|التنبيهات|Notifications|^✉️ البريد الإلكتروني$|^✉️ Email$/i],
  ['perm','🔐',['الصلاحيات والخصوصية','Access & privacy'],/المستخدمون والصلاحيات|Users|ظهور مدير النظام|Admin visib|سجل التدقيق|Audit|المشاريع السرية|Secret projects/i],
- ['lab','🧪',['مختبر الخطط والذكاء الاصطناعي','Plan lab & AI'],/مختبر الخطط|Plan lab|الذكاء الاصطناعي|Internal AI/i],
+ ['lab','🧪',['متقدم: مختبر الخطط والذكاء الاصطناعي والتقرير','Advanced: plan lab, AI & report'],/مختبر الخطط|Plan lab|الذكاء الاصطناعي|Internal AI|التقرير الشامل|Comprehensive report/i],
  ['chat','💬',['التواصل','Communication'],/^التواصل|^Chat|Communication/i],
- ['bk','📦',['النسخ الاحتياطي','Backup'],/النسخة الاحتياطية|Backup/i]];
+ ['bk','📦',['النسخ الاحتياطي','Backup'],/النسخة الاحتياطية|Backup/i],
+ ['danger','⚠️',['منطقة الخطر','Danger zone'],/منطقة الخطر|Danger zone/i]];
 let SECF=(()=>{try{return localStorage.getItem('setSec')||'gen'}catch(_){return 'gen'}})()||'gen',SECQ='';
 const SECID={bandCard:'eval',rvwCard:'eval',demoCard:'gen'};if(SECF=='mail')SECF='note';
 function secOf(card){if(card.id&&SECID[card.id])return SECID[card.id];const h=card.querySelector('h2');if(!h)return '';const tt=(h.childNodes[0]&&h.childNodes[0].textContent||h.textContent).trim();for(const x of SECS)if(x[3].test(tt))return x[0];return 'oth'}
@@ -668,6 +669,7 @@ function setOrg(){const app=$('app');if(!app||app.querySelector('.lock'))return;
  if(!$('ntfmx'))app.insertAdjacentHTML('beforeend',ntfH());ntfLoad();
  if(!$('actcfg'))app.insertAdjacentHTML('beforeend',actH());actLoad();
  if(!$('mailfr')&&!CARDQ)app.insertAdjacentHTML('beforeend',`<div class="card" id="mailfr"><h2>✉️ ${lang=='ar'?'البريد الإلكتروني':'Email'}<small>${lang=='ar'?'الرسائل والمستلمون والجدولة والتوقيع وسجل الإرسال. (هي نفسها صفحة «البريد الإلكتروني»)':'Messages, recipients, schedule, signature and log. (Same as the Email page)'}</small></h2><iframe class="sfr" data-src="mail.html" title="mail"></iframe><div class="row" style="margin-top:6px"><a href="mail.html" target="_blank"><button>↗ ${lang=='ar'?'فتح في صفحة مستقلة':'Open in its own page'}</button></a></div></div>`);
+ if(!$('dangerc')){const dz=[...app.querySelectorAll('details')].filter(d=>{const sm=d.querySelector(':scope>summary');return sm&&/^\s*↺/.test(sm.textContent)});if(dz.length){const ar=lang=='ar';app.insertAdjacentHTML('beforeend',`<div class="card" id="dangerc" style="border:1.5px solid #f1c4c7"><h2>⚠️ ${ar?'منطقة الخطر':'Danger zone'}<small>${ar?'إجراءات تؤثر على كل المشاريع دفعة واحدة ولا يمكن التراجع عنها بسهولة. لكل إجراء سبب مكتوب وتأكيد قبل التنفيذ، ويُسجَّل في سجل التدقيق.':'Actions that affect every project at once and are hard to undo. Each needs a written reason and a confirmation, and is logged.'}</small></h2><div id="dangerb"></div></div>`);const b=$('dangerb');dz.forEach(d=>{const from=d.closest('.card'),t=from&&from.querySelector(':scope>h2');const lab=document.createElement('div');lab.className='mut';lab.style.cssText='margin:10px 0 2px;font-size:12.5px';lab.textContent=(ar?'من: ':'From: ')+(t?(t.childNodes[0]&&t.childNodes[0].textContent||t.textContent).trim():'');b.appendChild(lab);b.appendChild(d)})}}
  const cards=[...app.children].filter(e=>e.classList&&e.classList.contains('card'));let prev='gen';const by={};
  cards.forEach(c=>{let k=secOf(c);if(!k)k=prev;if(c.id=='wdc')k=prev;prev=k;c.dataset.sec=k;(by[k]=by[k]||[]).push(c)});
  const order=SECS.map(x=>x[0]).concat(['oth']);const L2=(a)=>lang=='ar'?a[0]:a[1];
@@ -897,11 +899,11 @@ var S={risks:['سجل المخاطر','Risk register','مخاطر المشاري
 if(!S[f])return;function go(){var m=document.querySelector('main');if(!m||document.getElementById('pgban')||document.querySelector('.hero'))return;var ar=(document.documentElement.lang||'ar')=='ar',d=document.createElement('div');d.id='pgban';d.className='pgban';d.innerHTML='<h1></h1><p></p>';m.parentNode.insertBefore(d,m);var cs=getComputedStyle(m),mw=cs.maxWidth;if(mw&&mw!='none'){d.style.maxWidth=(parseFloat(mw)-parseFloat(cs.paddingLeft||0)-parseFloat(cs.paddingRight||0))+'px'}d.style.width='calc(100% - 32px)';upd()}
 function upd(){var d=document.getElementById('pgban');if(!d)return;var ar=(document.documentElement.lang||'ar')=='ar',s=S[f];d.firstChild.textContent=ar?s[0]:s[1];d.lastChild.textContent=ar?s[2]:s[3]}
 document.addEventListener('DOMContentLoaded',go);if(document.readyState!='loading')go();new MutationObserver(function(){go();upd()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();</script><script>/*fold*/(function(){
-var KEY='stFold';function st(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(_){return{}}}function sv(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(_){}}
+var KEY='stFold2';function st(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(_){return{}}}function sv(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(_){}}
 var css=document.createElement('style');css.textContent='.card.fd>h2{cursor:pointer;display:flex;align-items:center;gap:8px;user-select:none}.card.fd>h2:after{content:"▾";margin-inline-start:auto;font-size:15px;color:#778;transition:transform .15s}.card.fd.cl>h2:after{transform:rotate(90deg)}.card.fd.cl>*:not(h2){display:none!important}.fdbar{display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap}.fdbar button{padding:6px 12px;border-radius:99px;border:1px solid #d6dbe1;background:#fff;font:inherit;font-size:12.5px;cursor:pointer}';document.head.appendChild(css);
 function key(c){var h=c.querySelector(':scope>h2');return h?(h.firstChild&&h.firstChild.textContent||h.textContent).trim().slice(0,40):''}
 function apply(){var o=st(),cards=[].slice.call(document.querySelectorAll('main .card, #app .card, .card')).filter(function(c){return c.querySelector(':scope>h2')&&!c.closest('.card.fd')||c.querySelector(':scope>h2')});
- cards.forEach(function(c){if(c.dataset.fd)return;c.dataset.fd=1;c.classList.add('fd');var k=key(c);var big=c.scrollHeight>260;var def=big||/تقييم|evaluation|model/i.test(k);if(Object.prototype.hasOwnProperty.call(o,k))def=!!o[k];if(def)c.classList.add('cl');
+ cards.forEach(function(c){if(c.dataset.fd)return;c.dataset.fd=1;c.classList.add('fd');var k=key(c);var def=!/صفحات الإعدادات|Settings pages/.test(k);if(Object.prototype.hasOwnProperty.call(o,k))def=!!o[k];if(def)c.classList.add('cl');
   c.querySelector(':scope>h2').addEventListener('click',function(e){if(e.target.closest('input,select,button,a'))return;var s2=st();c.classList.toggle('cl');s2[k]=c.classList.contains('cl')?1:0;sv(s2)})});
  if(cards.length>3&&!document.getElementById('fdbar')){var b=document.createElement('div');b.id='fdbar';b.className='fdbar';var ar=(document.documentElement.lang||'ar')=='ar';b.innerHTML='<button data-a="o">'+(ar?'فتح الكل':'Expand all')+'</button><button data-a="c">'+(ar?'طيّ الكل':'Collapse all')+'</button>';b.onclick=function(e){var a=e.target.dataset.a;if(!a)return;var s2={};document.querySelectorAll('.card.fd').forEach(function(c){c.classList.toggle('cl',a=='c');s2[key(c)]=a=='c'?1:0});sv(s2)};cards[0].parentNode.insertBefore(b,cards[0])}}
 var q=0;new MutationObserver(function(){if(!q)q=setTimeout(function(){q=0;try{apply()}catch(_){}},120)}).observe(document.documentElement,{childList:true,subtree:true});setTimeout(apply,400)})();</script>
@@ -932,4 +934,57 @@ var n=0;(function w(){if(typeof sb!=='undefined'&&sb&&sb.auth){pull();try{sb.aut
 function paint(){try{document.querySelectorAll('a[href="inbox.html"]').forEach(function(a){var b=a.querySelector('.eb');if(!N){if(b)b.remove();return}if(!b){b=document.createElement('b');b.className='eb';a.appendChild(b)}b.textContent=N})}catch(e){}}
 function load(){try{if(typeof sb==='undefined'||!sb||!sb.auth)return;sb.auth.getSession().then(function(r){var u=r&&r.data&&r.data.session&&r.data.session.user;if(!u)return;var q=ad===null?sb.from('profiles').select('role').eq('id',u.id).single().then(function(p){ad=!!(p&&p.data&&p.data.role=='admin')}):Promise.resolve();return q.then(function(){if(!ad)return;return sb.from('escalations').select('id',{count:'exact',head:true}).eq('status','pending').then(function(c){N=(c&&c.count)||0;paint()})})}).catch(function(){})}catch(e){}}
 setTimeout(load,900);setInterval(load,60000);setInterval(paint,2000)})();</script>
-<script src="feat.js?v=4"></script><script src="ntf.js?v=6"></script><script src="ido-ui.js?v=71"></script></body></html>
+<script src="feat.js?v=4"></script><script src="ntf.js?v=6"></script><script src="ido-ui.js?v=71"></script><script>/*settings-ux v1: ملخص الحالة في عنوان كل بطاقة، مفاتيح تشغيل واضحة، بحث يفتح البطاقة ويظلل، «أين يظهر أثره»، شريط حفظ واحد*/
+(function(){
+var css=document.createElement('style');css.textContent=
+ '#app .card>h2{flex-wrap:wrap;row-gap:2px}#app .card>h2>small{flex-basis:100%;order:3;margin-top:2px}#app .card>h2 .fdsum{order:1;font-size:12.5px;font-weight:700;color:var(--ido-brand,#1d5f8a);background:#eef5fa;border-radius:99px;padding:2px 10px}#app .card:not(.cl)>h2 .fdsum{display:none}'+
+ '#app .tg input[type=checkbox],#app label.ck>input[type=checkbox],#app label.lg>input[type=checkbox]{-webkit-appearance:none;appearance:none;width:44px!important;min-width:44px;height:26px!important;border-radius:99px;background:#c3c9d1;position:relative;cursor:pointer;flex:none;margin:0;transition:background .15s;border:0}'+
+ '#app .tg input[type=checkbox]::after,#app label.ck>input[type=checkbox]::after,#app label.lg>input[type=checkbox]::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:inset-inline-start .15s}'+
+ '#app .tg input[type=checkbox]:checked,#app label.ck>input[type=checkbox]:checked,#app label.lg>input[type=checkbox]:checked{background:var(--ido-ok,#0a6b3d)}#app .tg input[type=checkbox]:checked::after,#app label.ck>input[type=checkbox]:checked::after,#app label.lg>input[type=checkbox]:checked::after{inset-inline-start:21px}'+
+ '#app label .mut,#app .tg small{font-weight:400}#app label.lg{font-weight:400}'+
+ '.stwhere{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--ido-mut,#6b6f76);margin:2px 0 10px}.stwhere a{color:var(--ido-brand,#1d5f8a);font-weight:700;text-decoration:none;border:1px solid #d9e3ec;border-radius:99px;padding:2px 10px}'+
+ '.sthit{outline:3px solid #f0c24b;outline-offset:2px;border-radius:6px}::highlight(sthl){background:#ffe48a;color:#000}'+
+ '#stsave{position:fixed;inset-inline:0;bottom:0;z-index:900;display:none;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(20,50,74,.96);color:#fff;gap:10px;align-items:center;flex-wrap:wrap;font-weight:700}#stsave.on{display:flex}#stsave button{border-radius:99px;padding:9px 18px;font:inherit;font-weight:800;cursor:pointer;border:0;min-height:44px}#stsave .sv{background:#f3d58f;color:#14324a}#stsave .gt{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}';
+document.head.appendChild(css);
+var ar=function(){return (document.documentElement.lang||'ar')=='ar'};
+/* أين يظهر أثره */
+var WH=[[/مؤشر الالتزام بالنطاق|مؤشر جودة المخرجات|Scope adherence|Deliverable quality/,[['myprojects.html','ملف المشروع (نظرة عامة)','Project file'],['kpis.html','مؤشرات المشاريع','Project KPIs'],['portfolio.html','التقرير الشامل','Report']]],
+ [/مصدر الموازنات|Budget source|قفل الموازنة|Lock budgets/,[['budget.html','الموازنات','Budgets'],['portfolio.html','المحفظة','Portfolio']]],
+ [/مركز الإجراءات|Action centre|مصفوفة التنبيهات|Notifications & email matrix|^🔔 التنبيهات|الملخص الأسبوعي|Weekly digest/,[['inbox.html','الإشعارات','Notifications']]],
+ [/التقرير الشامل|Comprehensive report|حالة المشروع|Project status/,[['portfolio.html','المحفظة والتقرير الشامل','Portfolio & report']]],
+ [/قواعد المهام المتأخرة|Late-task rules|المخرجات المعتمدة للمهام|Approved task deliverables/,[['tasks.html','المهام','Tasks']]],
+ [/خريطة المحفظة|Portfolio map|عرض خط الأساس|Baseline view/,[['room.html','غرفة التحكم','Control room'],['plan.html','الخطة','Plan']]],
+ [/ترتيب الصفحة الرئيسية|Home page/,[['index.html','الصفحة الرئيسية','Home']]],
+ [/سجل الإنجاز|Achievement record/,[['achieve.html','سجل الإنجاز','Achievements']]],
+ [/الخصائص الاختيارية|Optional KPI/,[['kpis.html','مؤشرات المشاريع','Project KPIs'],['risks.html','المخاطر','Risks']]],
+ [/أيام العمل|Working days|مختبر الخطط|Plan lab/,[['plan.html','الخطة','Plan']]]];
+function ttl(c){var h=c.querySelector(':scope>h2');return h?((h.childNodes[0]&&h.childNodes[0].textContent)||h.textContent).trim():''}
+/* ملخص الحالة الحالي من عناصر البطاقة نفسها */
+function sum(c){var cb=[].slice.call(c.querySelectorAll('input[type=checkbox]')).filter(function(x){return !x.closest('#dangerb')}),rd=c.querySelector('input[type=radio]:checked'),A=ar();
+ if(rd){var l=rd.closest('label');var t=l?l.textContent.trim().replace(/\s+/g,' ').slice(0,40):'';if(t)return t}
+ if(cb.length==1)return cb[0].checked?(A?'مفعّل':'On'):(A?'متوقف':'Off');
+ if(cb.length>1){var n=cb.filter(function(x){return x.checked}).length;return A?('مفعّل '+n+' من '+cb.length):(n+' of '+cb.length+' on')}
+ var f=c.querySelectorAll('input:not([type=hidden]):not([type=file]),select,textarea').length;return f?(A?(f==1?'إعداد واحد':f==2?'إعدادان':f<=10?f+' إعدادات':f+' إعدادًا'):f+' settings'):''}
+function deco(){document.querySelectorAll('#app .card').forEach(function(c){var h=c.querySelector(':scope>h2');if(!h)return;var s=h.querySelector('.fdsum');var v=sum(c);if(!s&&v){s=document.createElement('span');s.className='fdsum';h.insertBefore(s,h.querySelector('small'))}if(s&&s.textContent!==v)s.textContent=v;
+  if(!c.querySelector(':scope>.stwhere')){var t=ttl(c),m=null;WH.some(function(w){if(w[0].test(t)){m=w[1];return true}});if(m){var d=document.createElement('div');d.className='stwhere';d.innerHTML=(ar()?'أين يظهر أثره: ':'Where it shows: ')+m.map(function(x){return '<a href="'+x[0]+'" target="_blank" rel="noopener">'+(ar()?x[1]:x[2])+' ↗</a>'}).join('');h.insertAdjacentElement('afterend',d)}}})}
+/* البحث: افتح البطاقات المطابقة وظلل النص */
+var opened=[];function srch(){var q=((document.getElementById('secq')||{}).value||'').trim();opened.forEach(function(c){if(c.dataset.sopen){c.classList.add('cl');delete c.dataset.sopen}});opened=[];
+ try{CSS.highlights&&CSS.highlights.delete('sthl')}catch(_){}document.querySelectorAll('.sthit').forEach(function(x){x.classList.remove('sthit')});if(q.length<2)return;
+ var rs=[],ql=q.toLowerCase();document.querySelectorAll('#app .card').forEach(function(c){if(c.style.display=='none')return;if(c.textContent.toLowerCase().indexOf(ql)<0)return;if(c.classList.contains('cl')){c.classList.remove('cl');c.dataset.sopen=1;opened.push(c)}
+  var tw=document.createTreeWalker(c,NodeFilter.SHOW_TEXT),n,first=null;while((n=tw.nextNode())){var i=n.textContent.toLowerCase().indexOf(ql);if(i>=0){try{var r=new Range();r.setStart(n,i);r.setEnd(n,i+q.length);rs.push(r)}catch(_){}if(!first)first=n.parentElement}}if(first){var row=first.closest('label,.tg,.row,li,tr')||first;row.classList.add('sthit')}});
+ try{if(window.Highlight&&CSS.highlights)CSS.highlights.set('sthl',new Highlight(...rs))}catch(_){}}
+document.addEventListener('input',function(e){if(e.target&&e.target.id=='secq'){clearTimeout(window.__sq);window.__sq=setTimeout(srch,200)}},true);
+/* شريط حفظ واحد: يتتبع البطاقات التي فيها زر حفظ وتغيّرت حقولها */
+var bar=document.createElement('div');bar.id='stsave';bar.innerHTML='<span id="stsn"></span><button class="sv" type="button">'+'💾 '+'<span id="stsl"></span></button><button class="gt" type="button" id="stsg"></button>';document.body.appendChild(bar);
+function saveBtn(c){return [].slice.call(c.querySelectorAll('button')).filter(function(b){return /^(💾\s*)?(حفظ|Save)/.test(b.textContent.trim())&&!b.closest('#stsave')})[0]}
+function dirty(){return [].slice.call(document.querySelectorAll('#app .card[data-dirty]'))}
+function upd(){var D=dirty(),A=ar();bar.classList.toggle('on',D.length>0);document.getElementById('stsn').textContent=A?('لديك تغييرات غير محفوظة في '+(D.length==1?'بطاقة واحدة':D.length==2?'بطاقتين':D.length+' بطاقات')):(D.length+' card(s) with unsaved changes');document.getElementById('stsl').textContent=A?'حفظ الكل':'Save all';document.getElementById('stsg').textContent=A?'اذهب إليها':'Show'}
+function mark(e){var t=e.target;if(!t||!t.closest||t.id=='secq')return;var c=t.closest('#app .card');if(!c||!saveBtn(c))return;c.dataset.dirty=1;upd()}
+document.addEventListener('input',mark,true);document.addEventListener('change',mark,true);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(!b)return;var c=b.closest('#app .card');if(c&&b===saveBtn(c)){delete c.dataset.dirty;setTimeout(upd,0)}},true);
+bar.querySelector('.sv').onclick=function(){dirty().forEach(function(c){var b=saveBtn(c);if(b)b.click();delete c.dataset.dirty});upd()};
+document.getElementById('stsg').onclick=function(){var c=dirty()[0];if(!c)return;c.classList.remove('cl');var sec=c.closest('.secw');if(sec&&sec.style.display=='none'&&window.secF)secF(sec.dataset.sec);setTimeout(function(){c.scrollIntoView({behavior:'smooth',block:'start'})},50)};
+window.addEventListener('beforeunload',function(e){if(dirty().length){e.preventDefault();e.returnValue=''}});
+var q=0;new MutationObserver(function(){if(!q)q=setTimeout(function(){q=0;try{deco()}catch(_){}},300)}).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener('change',function(){setTimeout(deco,50)},true);setTimeout(deco,800)})();</script>
+</body></html>

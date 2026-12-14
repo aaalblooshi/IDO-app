@@ -89,7 +89,7 @@ function css(){if(document.getElementById('axccss'))return;var s=document.create
 
 /* ---------- البيانات ---------- */
 var LD={};function need(src,v){if(LD[src])return LD[src];LD[src]=new Promise(function(ok){if(document.querySelector('script[src^="'+src+'"]'))return ok();var s=document.createElement('script');s.src=src+'?v='+v;s.onload=ok;s.onerror=ok;document.head.appendChild(s)});return LD[src]}
-async function loadNeed(){try{for(var w=0;w<12&&!window.IDOUPD;w++)await new Promise(function(r){setTimeout(r,250)});await need('needx.js',12);if(!window.NEED)return;await NEED.refresh();var m={};(NEED.items()||[]).forEach(function(i){m[i.key]=i});S.need=m}catch(_){S.need={}}}
+async function loadNeed(){try{for(var w=0;w<12&&!window.IDOUPD;w++)await new Promise(function(r){setTimeout(r,250)});await need('needx.js',13);if(!window.NEED)return;await NEED.refresh();var m={};(NEED.items()||[]).forEach(function(i){m[i.key]=i});S.need=m}catch(_){S.need={}}}
 async function load(){if(S.busy)return;S.busy=true;S.err='';paint();
  try{var s=db();var r=await Promise.all([s.rpc('act_board',{p_uid:S.view?S.view.uid:null}),S.view?(S.need={},null):loadNeed()]);if(r[0].error)throw r[0].error;S.d=r[0].data||{};build();S.at=Date.now();if(!S.view){badge();setTimeout(foResume,0)}}catch(x){S.err=(x&&x.message)||String(x)}
  S.busy=false;paint();if(S.tab=='unit')loadTeam()}
@@ -101,6 +101,7 @@ function build(){var td=today(),d=S.d||{},snz=d.snz||{},cfg=d.cfg||{},pd=+cfg.pu
   /* فتح البند نفسه لا القائمة */
   if(it.t=='rev'&&!n)it.run=function(){openRev(id)};
   if(it.t=='lock')it.run=function(){openLock(id)};
+  var PAR={'قبول المخرجات':T('مؤشر الالتزام بالنطاق','Scope adherence index'),'الرضا عن مخرجات المشروع':T('مؤشر جودة المخرجات','Deliverable quality index')}[it.ti];if(PAR&&(it.t=='kpi'||it.t=='kev'))it.sub=T('ضمن ','Part of ')+PAR+(it.sub?' · '+it.sub:'');
   if(it.t=='kev'&&id)it.url='kpis.html?pc='+encodeURIComponent(it.pc||'')+'#ev='+id});
  var rk={late:0,now:1,week:2,later:3,snz:4};L.sort(function(a,b){return rk[a.st]-rk[b.st]||b.w-a.w||((a.dd==null?9e9:a.dd)-(b.dd==null?9e9:b.dd))});S.L=L;
  Object.keys(S.sel).forEach(function(k){if(!seen[k])delete S.sel[k]})}
