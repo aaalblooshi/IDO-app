@@ -41,7 +41,7 @@ function css(){if($i('v3css'))return;const st=document.createElement('style');st
 .v3-tb label{display:flex;gap:6px;align-items:center;color:#24313e;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.94);border:1px solid #d3dbe4;border-radius:99px;padding:4px 10px}
 .v3-tb input[type=range]{width:120px;accent-color:#14324a}
 .v3-lg{position:absolute;bottom:10px;inset-inline-start:10px;display:flex;gap:12px;flex-wrap:wrap;color:#33414f;font-size:12px;background:rgba(255,255,255,.92);border:1px solid #dde3ea;border-radius:10px;padding:5px 10px;z-index:1}
-.v3-lg span{display:inline-flex;gap:5px;align-items:center}.v3-lg i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.v3-lg span{display:inline-flex;gap:5px;align-items:center}.v3-bd{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;color:#fff;font-size:10px;font-weight:800;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.08);vertical-align:-3px}.v3-pl{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:#5b4a1e;background:#fff7e6;border-radius:8px;padding:6px 9px;margin:6px 0}.v3-lg i{width:11px;height:11px;border-radius:3px;display:inline-block}
 .v3-sd{display:flex;flex-direction:column;gap:10px;max-height:680px;overflow:auto}
 .v3-card{border:1px solid var(--line,#e6e2d9);border-radius:14px;padding:12px;background:#fff}
 .v3-card h4{margin:6px 0 2px;font-size:15.5px;line-height:1.45}.v3-card small{color:#5c6168;font-size:12.5px;display:block}
@@ -150,7 +150,7 @@ function drawCity(g,c,L,t,o){o=o||{};const W=c.w,H=c.h,ph=W<640;bg(g,W,H);
   g.globalAlpha=1});
  labels(g,LB)}
 function labels(g,LB){const done=[];LB.sort((a,b)=>b.pr-a.pr).forEach(l=>{g.font=(l.o.bold?'700 ':'500 ')+(l.o.size||12)+'px '+FONT;const w=g.measureText(l.t).width+14,h=(l.o.size||12)+9,r=[l.x-w/2-2,l.y-h-2,l.x+w/2+2,l.y+2];if(l.pr<3&&done.some(d=>r[0]<d[2]&&r[2]>d[0]&&r[1]<d[3]&&r[3]>d[1]))return;pill(g,l.x,l.y,l.t,l.o);done.push(r)})}
-function cityLegend(){return `<span><i style="background:${COL.ok}"></i>على المسار</span><span><i style="background:${COL.warn}"></i>يحتاج متابعة</span><span><i style="background:${COL.bad}"></i>متعثر</span><span>┆ الإطار المنقّط = المخطط حتى اليوم</span><span><i style="background:#c99a2e;border-radius:50%"></i>قرار معلّق</span><span><i style="background:#d9475a;border-radius:50%"></i>مخاطر عالية</span>`}
+function cityLegend(){return `<span><i style="background:${COL.ok}"></i>على المسار</span><span><i style="background:${COL.warn}"></i>يحتاج متابعة</span><span><i style="background:${COL.bad}"></i>متعثر</span><span>┆ الإطار المنقّط = المخطط حتى اليوم</span><span><b class="v3-bd" style="background:#c99a2e">!</b>قرار معلّق عند المكتب</span><span><b class="v3-bd" style="background:#d9475a">▲</b>خطر عالٍ مفتوح</span><span>٪ فوق المبنى = الإنجاز إلى المخطط</span>`}
 
 /* ================== 2) ملامح الإنجاز ================== */
 function terrainGrid(L,psOf,N){N=N||(innerWidth<640?24:32);const ext=L.span*.56,stp=2*ext/N,sig=Math.max(38,L.span/10),Z=[],B=bands();
@@ -224,7 +224,7 @@ function drawGlobe(g,c,M,t,o){o=o||{};const W=c.w,H=c.h,ph=W<640;bg(g,W,H);const
 function projCard(p,extra){const pend=pendOf(p.pc),B=bands(),a=p.act!=null?Math.round(p.act):null,e=p.exp!=null?Math.round(p.exp):null;
  return `<div class="v3-card"><span class="v3-st" style="background:${colOf(p)}">${SNM[p.status]||''}</span><h4>${E(p.n)}</h4><small>${E(secN(p.sec))}${p.pm?' · مدير المشروع: '+E(p.pm):''}</small>
  ${a!=null?`<div class="v3-bar" title="الإنجاز الفعلي مقابل المخطط"><i style="width:${Math.min(100,a)}%;background:${colOf(p)}"></i>${e!=null?`<u style="inset-inline-start:calc(${Math.min(100,e)}% - 1px)"></u>`:''}</div>`:''}
- <div class="v3-m"><span>الإنجاز الفعلي</span><b>${a!=null?a+'٪':'—'}</b><span>المخطط حتى اليوم</span><b>${e!=null?e+'٪':'—'}</b><span>النسبة إلى المخطط</span><b>${p.ps!=null?p.ps+'٪':'—'}</b>${p.late?`<span>مهام متأخرة</span><b>${p.late}</b>`:''}${p.rHigh?`<span>مخاطر عالية</span><b style="color:${COL.bad}">${p.rHigh}</b>`:''}${pend.length?`<span>قرارات عند المكتب</span><b>${nDc(pend.length)}</b>`:''}</div>${extra||''}
+ <div class="v3-m"><span>الإنجاز الفعلي</span><b>${a!=null?a+'٪':'—'}</b><span>المخطط حتى اليوم</span><b>${e!=null?e+'٪':'—'}</b><span>النسبة إلى المخطط</span><b>${p.ps!=null?p.ps+'٪':'—'}</b>${p.late?`<span>مهام متأخرة</span><b>${p.late}</b>`:''}${p.rHigh?`<span>▲ مخاطر عالية (15 فأكثر)</span><b style="color:${COL.bad}">${p.rHigh}</b>`:''}${pend.length?`<span>! قرارات عند المكتب</span><b>${nDc(pend.length)}</b>`:''}</div>${pend.length?`<div class="v3-pl">${Object.entries(pend.reduce((m,a)=>{const k=CATN(a.cat);m[k]=(m[k]||0)+1;return m},{})).map(([k,n])=>`<span>• ${E(k)}${n>1?' ('+n+')':''}</span>`).join('')}</div>`:''}${extra||''}
  <div class="v3-row"><button class="p" type="button" data-v3o="${E(p.pc)}">فتح المشروع</button><button type="button" data-v3x="1">إغلاق</button></div></div>`}
 
 /* ---------- محرّك العرض ---------- */
@@ -275,7 +275,7 @@ function bindFilt(L){const fly=()=>{const st=V.cur;if(!st)return;const d=L.D.fin
 
 /* ---- الخارطة ---- */
 function cityHTML(){const L=layout();return {svg:shell('خارطة الإنجاز',filt(L)+camTools(false),cityLegend(),
- `<b>كيف تُقرأ الخارطة؟</b><br>كل <b>حي</b> قطاع، وكل <b>مبنى</b> مشروع جارٍ. <b>ارتفاع المبنى</b> = نسبة الإنجاز الفعلية، و<b>الإطار المنقّط</b> = الارتفاع المخطط حتى اليوم؛ فإذا كان الإطار أعلى من المبنى فالمشروع متأخر. <b>اللون</b> = الحالة، والرقم فوق المبنى = نسبة الإنجاز إلى المخطط.<br>اضغط مبنى لتفاصيله، واسحب لتدوير الخارطة، واقرص أو استخدم ＋ و－ للتكبير.`),ins:cityIns(L)}}
+ `<b>كيف تُقرأ الخارطة؟</b><br>كل <b>حي</b> قطاع، وكل <b>مبنى</b> مشروع جارٍ. <b>ارتفاع المبنى</b> = نسبة الإنجاز الفعلية، و<b>الإطار المنقّط</b> = الارتفاع المخطط حتى اليوم؛ فإذا كان الإطار أعلى من المبنى فالمشروع متأخر. <b>اللون</b> = الحالة، والرقم فوق المبنى = نسبة الإنجاز إلى المخطط.<br><b class="v3-bd" style="background:#c99a2e">!</b> <b>قرار معلّق</b>: لدى المشروع طلب ينتظر قرار مكتب التطوير (تعديل قيمة مقفلة كالموازنة، أو مراجعة احتساب، أو اعتماد وثيقة، أو تغيير في النطاق).<br><b class="v3-bd" style="background:#d9475a">▲</b> <b>خطر عالٍ</b>: في المشروع خطر مفتوح درجته 15 فأكثر (الاحتمال × الأثر من 25).<br>اضغط المبنى لترى تفاصيل الطلبات والمخاطر.<br>اضغط مبنى لتفاصيله، واسحب لتدوير الخارطة، واقرص أو استخدم ＋ و－ للتكبير.`),ins:cityIns(L)}}
 function cityIns(L){const b=L.items.filter(x=>x.p.status=='bad'),p=L.items.filter(x=>x.pend.length);const wd=L.D.filter(d=>d.v!=null).sort((a,b)=>a.v-b.v)[0];
  return `${nP(L.items.length)} جارية في ${L.D.length} ${L.D.length<=2?'قطاع':'قطاعات'}${b.length?` · ${b.length==1?'مشروع متعثر':b.length==2?'مشروعان متعثران':b.length+' مشاريع متعثرة'}`:''}${p.length?` · ${nP(p.length)} بقرار معلّق`:''}${wd&&L.D.length>1?` · أضعف قطاع: ${E(wd.s.n)} (${wd.v}٪)`:''}`}
 function cityStart(){const L=layout();const lab=worst(L.items,3);
